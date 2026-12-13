@@ -1,0 +1,554 @@
+[
+ {
+  "title": "My Neighborhood",
+  "words": [
+   {
+    "w": "neighbor",
+    "pos": "n.",
+    "zh": "邻居",
+    "s": "Our [neighbor] has a big garden."
+   },
+   {
+    "w": "street",
+    "pos": "n.",
+    "zh": "街道",
+    "s": "Look both ways before you cross the [street]."
+   },
+   {
+    "w": "library",
+    "pos": "n.",
+    "zh": "图书馆",
+    "s": "I borrow books from the [library]."
+   },
+   {
+    "w": "store",
+    "pos": "n.",
+    "zh": "商店",
+    "s": "Dad buys eggs at the [store]."
+   },
+   {
+    "w": "school",
+    "pos": "n.",
+    "zh": "学校",
+    "s": "I walk to [school] with my friends."
+   },
+   {
+    "w": "bakery",
+    "pos": "n.",
+    "zh": "面包店",
+    "s": "The [bakery] smells sweet."
+   },
+   {
+    "w": "mail",
+    "pos": "n.",
+    "zh": "邮件；信件",
+    "s": "Is there any [mail] for me?"
+   },
+   {
+    "w": "corner",
+    "pos": "n.",
+    "zh": "拐角；街角",
+    "s": "The shop is on the [corner]."
+   },
+   {
+    "w": "bus",
+    "pos": "n.",
+    "zh": "公共汽车",
+    "s": "We wait for the [bus]."
+   },
+   {
+    "w": "walk",
+    "pos": "v.",
+    "zh": "走；步行",
+    "s": "Let's [walk] to the park."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth [walk] down their [street]. They wave to their [neighbor], Mr. Lee. At the [corner], they see the [bus] stop. They buy bread at the [bakery] and milk at the [store]. Then they borrow books from the [library]. Next to the [library] is their [school]. When they get home, Kenneth brings in the [mail].",
+   "zh": "Kira和Kenneth沿着他们的街道走。他们向邻居李先生挥手。在街角，他们看到了公交车站。他们在面包店买了面包，在商店买了牛奶。然后他们去图书馆借书。图书馆旁边就是他们的学校。回到家后，Kenneth把信件拿了进来。"
+  }
+ },
+ {
+  "title": "Weather",
+  "words": [
+   {
+    "w": "weather",
+    "pos": "n.",
+    "zh": "天气",
+    "s": "What is the [weather] like today?"
+   },
+   {
+    "w": "rain",
+    "pos": "n.",
+    "zh": "雨",
+    "s": "The [rain] makes the grass wet."
+   },
+   {
+    "w": "cloud",
+    "pos": "n.",
+    "zh": "云",
+    "s": "A gray [cloud] covers the sun."
+   },
+   {
+    "w": "wind",
+    "pos": "n.",
+    "zh": "风",
+    "s": "The [wind] blows my hat away."
+   },
+   {
+    "w": "snow",
+    "pos": "n.",
+    "zh": "雪",
+    "s": "We make a snowman out of [snow]."
+   },
+   {
+    "w": "storm",
+    "pos": "n.",
+    "zh": "暴风雨",
+    "s": "The [storm] has thunder and lightning."
+   },
+   {
+    "w": "umbrella",
+    "pos": "n.",
+    "zh": "雨伞",
+    "s": "Take your [umbrella] with you."
+   },
+   {
+    "w": "cold",
+    "pos": "adj.",
+    "zh": "冷的",
+    "s": "It is [cold] outside, so wear a coat."
+   },
+   {
+    "w": "warm",
+    "pos": "adj.",
+    "zh": "温暖的",
+    "s": "The soup is nice and [warm]."
+   },
+   {
+    "w": "puddle",
+    "pos": "n.",
+    "zh": "水坑",
+    "s": "Don't step in the [puddle]!"
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth check the [weather] every day. On Monday, a dark [cloud] comes. Then [rain] falls, so Kira opens her [umbrella]. Kenneth jumps in a [puddle]. On Tuesday, a [storm] brings strong [wind]. On Wednesday, it is [cold], and white [snow] covers the yard. \"I like [warm] days best,\" says Kenneth.",
+   "zh": "Kira和Kenneth每天都查看天气。星期一，来了一朵乌云。接着下起雨来，Kira撑开了她的雨伞。Kenneth跳进了一个水坑。星期二，一场暴风雨带来了大风。星期三，天气很冷，白白的雪盖满了院子。“我最喜欢暖和的日子。”Kenneth说。"
+  }
+ },
+ {
+  "title": "Plants",
+  "words": [
+   {
+    "w": "plant",
+    "pos": "v.",
+    "zh": "种植",
+    "s": "We [plant] beans in the garden."
+   },
+   {
+    "w": "seed",
+    "pos": "n.",
+    "zh": "种子",
+    "s": "A big tree grows from a small [seed]."
+   },
+   {
+    "w": "root",
+    "pos": "n.",
+    "zh": "根",
+    "s": "The [root] takes in water."
+   },
+   {
+    "w": "stem",
+    "pos": "n.",
+    "zh": "茎；梗",
+    "s": "The [stem] holds up the flower."
+   },
+   {
+    "w": "flower",
+    "pos": "n.",
+    "zh": "花",
+    "s": "She picks a yellow [flower]."
+   },
+   {
+    "w": "soil",
+    "pos": "n.",
+    "zh": "土壤",
+    "s": "Plants grow in rich [soil]."
+   },
+   {
+    "w": "water",
+    "pos": "v.",
+    "zh": "浇水",
+    "s": "Please [water] the plants."
+   },
+   {
+    "w": "grow",
+    "pos": "v.",
+    "zh": "生长",
+    "s": "Corn can [grow] very tall."
+   },
+   {
+    "w": "sunlight",
+    "pos": "n.",
+    "zh": "阳光",
+    "s": "Plants need [sunlight]."
+   },
+   {
+    "w": "sprout",
+    "pos": "n.",
+    "zh": "幼芽；新芽",
+    "s": "A green [sprout] comes out of the ground."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth [plant] a [seed] in a pot of [soil]. They [water] it every day. The pot sits in the warm [sunlight]. Soon a tiny [sprout] pops up. Its [roots] go down, and its [stem] reaches up. \"Keep [growing]!\" says Kenneth. Weeks later, a red [flower] opens.",
+   "zh": "Kira和Kenneth在一盆土里种下一颗种子。他们每天给它浇水。花盆放在温暖的阳光下。很快，一棵小小的嫩芽冒了出来。它的根向下长，茎向上伸。“快快长大！”Kenneth说。几个星期后，一朵红花开放了。"
+  }
+ },
+ {
+  "title": "Community Helpers",
+  "words": [
+   {
+    "w": "doctor",
+    "pos": "n.",
+    "zh": "医生",
+    "s": "The [doctor] checks my heart."
+   },
+   {
+    "w": "nurse",
+    "pos": "n.",
+    "zh": "护士",
+    "s": "The [nurse] gives me a bandage."
+   },
+   {
+    "w": "firefighter",
+    "pos": "n.",
+    "zh": "消防员",
+    "s": "The [firefighter] climbs the ladder."
+   },
+   {
+    "w": "officer",
+    "pos": "n.",
+    "zh": "警官",
+    "s": "The police [officer] helps us cross the road."
+   },
+   {
+    "w": "teacher",
+    "pos": "n.",
+    "zh": "老师",
+    "s": "My [teacher] reads us a story."
+   },
+   {
+    "w": "vet",
+    "pos": "n.",
+    "zh": "兽医",
+    "s": "We take our sick cat to the [vet]."
+   },
+   {
+    "w": "dentist",
+    "pos": "n.",
+    "zh": "牙医",
+    "s": "The [dentist] cleans my teeth."
+   },
+   {
+    "w": "chef",
+    "pos": "n.",
+    "zh": "厨师",
+    "s": "The [chef] makes tasty noodles."
+   },
+   {
+    "w": "helper",
+    "pos": "n.",
+    "zh": "帮手",
+    "s": "Mom says I am a good [helper]."
+   },
+   {
+    "w": "safe",
+    "pos": "adj.",
+    "zh": "安全的",
+    "s": "Wear a helmet to stay [safe]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth learn about community [helpers]. A [doctor] and a [nurse] help sick people. A [firefighter] puts out fires. A police [officer] keeps us [safe]. A [vet] takes care of animals. A [dentist] checks our teeth, and a [chef] cooks food. Their [teacher] says, \"Everyone can help!\"",
+   "zh": "Kira和Kenneth学习社区里的帮手。医生和护士帮助生病的人。消防员扑灭大火。警官保护我们的安全。兽医照顾动物。牙医检查我们的牙齿，厨师烹饪食物。他们的老师说：“每个人都可以帮忙！”"
+  }
+ },
+ {
+  "title": "Seasons",
+  "words": [
+   {
+    "w": "season",
+    "pos": "n.",
+    "zh": "季节",
+    "s": "Summer is my favorite [season]."
+   },
+   {
+    "w": "spring",
+    "pos": "n.",
+    "zh": "春天",
+    "s": "Flowers bloom in [spring]."
+   },
+   {
+    "w": "summer",
+    "pos": "n.",
+    "zh": "夏天",
+    "s": "We swim in the [summer]."
+   },
+   {
+    "w": "fall",
+    "pos": "n.",
+    "zh": "秋天",
+    "s": "Leaves turn red in the [fall]."
+   },
+   {
+    "w": "winter",
+    "pos": "n.",
+    "zh": "冬天",
+    "s": "It snows in [winter]."
+   },
+   {
+    "w": "hot",
+    "pos": "adj.",
+    "zh": "热的",
+    "s": "The sand is [hot]."
+   },
+   {
+    "w": "jacket",
+    "pos": "n.",
+    "zh": "夹克；外套",
+    "s": "Put on your [jacket]."
+   },
+   {
+    "w": "pumpkin",
+    "pos": "n.",
+    "zh": "南瓜",
+    "s": "We carve a [pumpkin]."
+   },
+   {
+    "w": "melt",
+    "pos": "v.",
+    "zh": "融化",
+    "s": "Ice cream can [melt] in the sun."
+   },
+   {
+    "w": "picnic",
+    "pos": "n.",
+    "zh": "野餐",
+    "s": "Let's have a [picnic] in the park."
+   }
+  ],
+  "story": {
+   "en": "There are four [seasons] in a year. In [spring], Kira and Kenneth see baby birds. In [summer], it is [hot], so they have a [picnic] by the lake. In [fall], they pick a big orange [pumpkin]. In [winter], Kenneth wears his thick [jacket]. When it gets warm again, the ice starts to [melt].",
+   "zh": "一年有四个季节。春天，Kira和Kenneth看到了小鸟宝宝。夏天天气很热，所以他们在湖边野餐。秋天，他们摘了一个橙色的大南瓜。冬天，Kenneth穿上他厚厚的外套。等天气再次变暖，冰就开始融化了。"
+  }
+ },
+ {
+  "title": "Life Cycles",
+  "words": [
+   {
+    "w": "caterpillar",
+    "pos": "n.",
+    "zh": "毛毛虫",
+    "s": "The [caterpillar] eats a leaf."
+   },
+   {
+    "w": "butterfly",
+    "pos": "n.",
+    "zh": "蝴蝶",
+    "s": "A [butterfly] lands on the flower."
+   },
+   {
+    "w": "frog",
+    "pos": "n.",
+    "zh": "青蛙",
+    "s": "The [frog] sits on a lily pad."
+   },
+   {
+    "w": "tadpole",
+    "pos": "n.",
+    "zh": "蝌蚪",
+    "s": "A [tadpole] has a long tail."
+   },
+   {
+    "w": "chick",
+    "pos": "n.",
+    "zh": "小鸡",
+    "s": "The [chick] says peep."
+   },
+   {
+    "w": "hatch",
+    "pos": "v.",
+    "zh": "孵化；破壳",
+    "s": "The eggs will [hatch] soon."
+   },
+   {
+    "w": "change",
+    "pos": "v.",
+    "zh": "改变；变化",
+    "s": "Leaves [change] color in fall."
+   },
+   {
+    "w": "adult",
+    "pos": "n.",
+    "zh": "成年人；成体",
+    "s": "A frog is an [adult] tadpole."
+   },
+   {
+    "w": "young",
+    "pos": "adj.",
+    "zh": "年幼的",
+    "s": "The puppy is very [young]."
+   },
+   {
+    "w": "cycle",
+    "pos": "n.",
+    "zh": "循环；周期",
+    "s": "Rain is part of the water [cycle]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth learn about the life [cycle] of animals. A [caterpillar] eats and eats. Then it rests and starts to [change]. One day, a [butterfly] comes out! At the pond, they find a [tadpole]. It grows legs and becomes a [frog]. At Grandma's farm, a [chick] begins to [hatch]. \"It is so [young] now, but one day it will be an [adult] hen,\" says Kira.",
+   "zh": "Kira和Kenneth学习动物的生命周期。一只毛毛虫不停地吃呀吃。然后它停下来休息，开始变化。有一天，一只蝴蝶飞了出来！在池塘边，他们发现了一只蝌蚪。它长出了腿，变成了一只青蛙。在奶奶的农场里，一只小鸡开始破壳而出。“它现在还很小，但有一天会长成一只大母鸡。”Kira说。"
+  }
+ },
+ {
+  "title": "The Ocean",
+  "words": [
+   {
+    "w": "ocean",
+    "pos": "n.",
+    "zh": "海洋",
+    "s": "The [ocean] is big and blue."
+   },
+   {
+    "w": "wave",
+    "pos": "n.",
+    "zh": "海浪；波浪",
+    "s": "A big [wave] hits the rocks."
+   },
+   {
+    "w": "shell",
+    "pos": "n.",
+    "zh": "贝壳",
+    "s": "I found a pretty [shell]."
+   },
+   {
+    "w": "crab",
+    "pos": "n.",
+    "zh": "螃蟹",
+    "s": "A [crab] walks sideways."
+   },
+   {
+    "w": "whale",
+    "pos": "n.",
+    "zh": "鲸",
+    "s": "The [whale] is very big."
+   },
+   {
+    "w": "shark",
+    "pos": "n.",
+    "zh": "鲨鱼",
+    "s": "A [shark] has sharp teeth."
+   },
+   {
+    "w": "beach",
+    "pos": "n.",
+    "zh": "海滩",
+    "s": "We build sandcastles at the [beach]."
+   },
+   {
+    "w": "deep",
+    "pos": "adj.",
+    "zh": "深的",
+    "s": "The lake is very [deep]."
+   },
+   {
+    "w": "swim",
+    "pos": "v.",
+    "zh": "游泳",
+    "s": "Fish [swim] in the sea."
+   },
+   {
+    "w": "dolphin",
+    "pos": "n.",
+    "zh": "海豚",
+    "s": "The [dolphin] jumps out of the water."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth go to the [beach]. They look out at the blue [ocean]. A big [wave] splashes Kenneth! Kira finds a pink [shell], and a little [crab] runs by. They [swim] near the shore. Far away, a [dolphin] jumps and a [whale] sprays water. \"Is there a [shark] in the [deep] water?\" asks Kenneth.",
+   "zh": "Kira和Kenneth去海滩。他们眺望着蓝色的大海。一个大浪溅了Kenneth一身！Kira找到了一个粉色的贝壳，一只小螃蟹从旁边跑过。他们在岸边游泳。远处，一只海豚跃出水面，一头鲸喷出水柱。“深水里有鲨鱼吗？”Kenneth问。"
+  }
+ },
+ {
+  "title": "Feelings",
+  "words": [
+   {
+    "w": "proud",
+    "pos": "adj.",
+    "zh": "自豪的",
+    "s": "I am [proud] of my drawing."
+   },
+   {
+    "w": "scared",
+    "pos": "adj.",
+    "zh": "害怕的",
+    "s": "The kitten is [scared] of the dog."
+   },
+   {
+    "w": "angry",
+    "pos": "adj.",
+    "zh": "生气的",
+    "s": "Dad is [angry] about the mess."
+   },
+   {
+    "w": "sad",
+    "pos": "adj.",
+    "zh": "难过的",
+    "s": "She is [sad] when her friend moves away."
+   },
+   {
+    "w": "excited",
+    "pos": "adj.",
+    "zh": "兴奋的",
+    "s": "We are [excited] about the trip."
+   },
+   {
+    "w": "brave",
+    "pos": "adj.",
+    "zh": "勇敢的",
+    "s": "The [brave] boy helps the girl."
+   },
+   {
+    "w": "worry",
+    "pos": "v.",
+    "zh": "担心",
+    "s": "Don't [worry] about the test."
+   },
+   {
+    "w": "smile",
+    "pos": "n.",
+    "zh": "微笑",
+    "s": "She has a big [smile]."
+   },
+   {
+    "w": "cry",
+    "pos": "v.",
+    "zh": "哭",
+    "s": "Babies [cry] when they are hungry."
+   },
+   {
+    "w": "kind",
+    "pos": "adj.",
+    "zh": "友好的；善良的",
+    "s": "Be [kind] to others."
+   }
+  ],
+  "story": {
+   "en": "Kenneth is [scared] of the dark. Kira is [kind] and holds his hand. \"Don't [worry],\" she says. \"You are [brave].\" Kenneth feels [proud] and gives a big [smile]. The next day, Kenneth breaks his toy and starts to [cry]. He is [sad] and a little [angry]. Kira helps him fix it, and he is [excited] again.",
+   "zh": "Kenneth怕黑。Kira很善良，握住他的手。“别担心，”她说，“你很勇敢。”Kenneth感到很自豪，露出了大大的笑容。第二天，Kenneth弄坏了他的玩具，哭了起来。他很难过，还有点生气。Kira帮他把玩具修好了，他又兴奋起来。"
+  }
+ }
+]

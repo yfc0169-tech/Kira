@@ -1,0 +1,554 @@
+[
+ {
+  "title": "Pets",
+  "words": [
+   {
+    "w": "dog",
+    "pos": "n.",
+    "zh": "狗",
+    "s": "My [dog] likes to run."
+   },
+   {
+    "w": "cat",
+    "pos": "n.",
+    "zh": "猫",
+    "s": "The [cat] sleeps on the bed."
+   },
+   {
+    "w": "fish",
+    "pos": "n.",
+    "zh": "鱼",
+    "s": "A little [fish] swims in the water."
+   },
+   {
+    "w": "bird",
+    "pos": "n.",
+    "zh": "鸟",
+    "s": "The [bird] sings in the tree."
+   },
+   {
+    "w": "pet",
+    "pos": "n.",
+    "zh": "宠物",
+    "s": "Do you have a [pet]?"
+   },
+   {
+    "w": "feed",
+    "pos": "v.",
+    "zh": "喂",
+    "s": "I [feed] my cat every morning."
+   },
+   {
+    "w": "bowl",
+    "pos": "n.",
+    "zh": "碗",
+    "s": "Put the food in the [bowl]."
+   },
+   {
+    "w": "soft",
+    "pos": "adj.",
+    "zh": "柔软的",
+    "s": "The kitten is very [soft]."
+   },
+   {
+    "w": "tail",
+    "pos": "n.",
+    "zh": "尾巴",
+    "s": "The dog wags its [tail]."
+   },
+   {
+    "w": "bark",
+    "pos": "v.",
+    "zh": "（狗）叫",
+    "s": "Dogs [bark] at the door."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth have a [pet] [dog] named Max. Max has a long [tail]. Max likes to [bark] at the [cat]. The [cat] is [soft] and white. Kenneth [feeds] the [fish] in a little [bowl]. Kira gives seeds to the [bird].",
+   "zh": "Kira和Kenneth有一只宠物狗，名叫Max。Max有一条长长的尾巴。Max喜欢对着猫叫。那只猫又软又白。Kenneth给小碗里的鱼喂食。Kira给小鸟喂种子。"
+  }
+ },
+ {
+  "title": "My Family",
+  "words": [
+   {
+    "w": "mom",
+    "pos": "n.",
+    "zh": "妈妈",
+    "s": "My [mom] reads to me."
+   },
+   {
+    "w": "dad",
+    "pos": "n.",
+    "zh": "爸爸",
+    "s": "My [dad] can cook."
+   },
+   {
+    "w": "baby",
+    "pos": "n.",
+    "zh": "婴儿；宝宝",
+    "s": "The [baby] is sleeping."
+   },
+   {
+    "w": "sister",
+    "pos": "n.",
+    "zh": "姐姐；妹妹",
+    "s": "My [sister] is ten."
+   },
+   {
+    "w": "brother",
+    "pos": "n.",
+    "zh": "哥哥；弟弟",
+    "s": "My [brother] likes cars."
+   },
+   {
+    "w": "grandma",
+    "pos": "n.",
+    "zh": "奶奶；外婆",
+    "s": "[Grandma] bakes pies."
+   },
+   {
+    "w": "hug",
+    "pos": "n.",
+    "zh": "拥抱",
+    "s": "Give me a [hug]!"
+   },
+   {
+    "w": "home",
+    "pos": "n.",
+    "zh": "家",
+    "s": "We go [home] after school."
+   },
+   {
+    "w": "happy",
+    "pos": "adj.",
+    "zh": "快乐的",
+    "s": "I am [happy] today."
+   },
+   {
+    "w": "love",
+    "pos": "v.",
+    "zh": "爱",
+    "s": "I [love] my family."
+   }
+  ],
+  "story": {
+   "en": "Kira is a big [sister]. Kenneth is her little [brother]. They live at [home] with [Mom] and [Dad]. One day, a new [baby] comes [home] too! [Grandma] comes to visit. She gives Kira and Kenneth a big [hug]. \"I [love] you all,\" says [Grandma]. Everyone is [happy].",
+   "zh": "Kira是一个大姐姐。Kenneth是她的小弟弟。他们和妈妈、爸爸一起住在家里。有一天，一个新宝宝也来到了家里！奶奶来看望他们。她给了Kira和Kenneth一个大大的拥抱。“我爱你们所有人。”奶奶说。每个人都很快乐。"
+  }
+ },
+ {
+  "title": "On the Farm",
+  "words": [
+   {
+    "w": "farm",
+    "pos": "n.",
+    "zh": "农场",
+    "s": "We visit a [farm]."
+   },
+   {
+    "w": "cow",
+    "pos": "n.",
+    "zh": "奶牛",
+    "s": "The [cow] eats grass."
+   },
+   {
+    "w": "pig",
+    "pos": "n.",
+    "zh": "猪",
+    "s": "The [pig] is pink."
+   },
+   {
+    "w": "hen",
+    "pos": "n.",
+    "zh": "母鸡",
+    "s": "The [hen] sits on her nest."
+   },
+   {
+    "w": "egg",
+    "pos": "n.",
+    "zh": "蛋",
+    "s": "I eat an [egg] for breakfast."
+   },
+   {
+    "w": "horse",
+    "pos": "n.",
+    "zh": "马",
+    "s": "The [horse] runs fast."
+   },
+   {
+    "w": "barn",
+    "pos": "n.",
+    "zh": "谷仓；牲口棚",
+    "s": "The animals sleep in the [barn]."
+   },
+   {
+    "w": "milk",
+    "pos": "n.",
+    "zh": "牛奶",
+    "s": "I drink [milk] every day."
+   },
+   {
+    "w": "corn",
+    "pos": "n.",
+    "zh": "玉米",
+    "s": "The farmer grows [corn]."
+   },
+   {
+    "w": "duck",
+    "pos": "n.",
+    "zh": "鸭子",
+    "s": "A [duck] swims in the pond."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth visit a [farm]. They see a big red [barn]. A [cow] gives [milk]. A pink [pig] rolls in the mud. A [hen] lays an [egg]. Kenneth rides a little [horse]. Kira gives [corn] to a [duck].",
+   "zh": "Kira和Kenneth去参观农场。他们看到一个红色的大谷仓。一头奶牛产牛奶。一只粉红色的猪在泥里打滚。一只母鸡下了一个蛋。Kenneth骑上了一匹小马。Kira给一只鸭子喂玉米。"
+  }
+ },
+ {
+  "title": "Yummy Food",
+  "words": [
+   {
+    "w": "apple",
+    "pos": "n.",
+    "zh": "苹果",
+    "s": "The [apple] is red."
+   },
+   {
+    "w": "bread",
+    "pos": "n.",
+    "zh": "面包",
+    "s": "Mom buys [bread]."
+   },
+   {
+    "w": "cake",
+    "pos": "n.",
+    "zh": "蛋糕",
+    "s": "We eat [cake] on my birthday."
+   },
+   {
+    "w": "soup",
+    "pos": "n.",
+    "zh": "汤",
+    "s": "The [soup] is hot."
+   },
+   {
+    "w": "rice",
+    "pos": "n.",
+    "zh": "米饭",
+    "s": "I like [rice] with fish."
+   },
+   {
+    "w": "juice",
+    "pos": "n.",
+    "zh": "果汁",
+    "s": "Can I have some [juice]?"
+   },
+   {
+    "w": "eat",
+    "pos": "v.",
+    "zh": "吃",
+    "s": "We [eat] dinner at six."
+   },
+   {
+    "w": "hungry",
+    "pos": "adj.",
+    "zh": "饿的",
+    "s": "I am [hungry] after school."
+   },
+   {
+    "w": "cookie",
+    "pos": "n.",
+    "zh": "饼干",
+    "s": "She gives me a [cookie]."
+   },
+   {
+    "w": "lunch",
+    "pos": "n.",
+    "zh": "午饭",
+    "s": "We have [lunch] at noon."
+   }
+  ],
+  "story": {
+   "en": "It is time for [lunch]. Kenneth is very [hungry]. Mom makes hot [soup] and [rice]. Kira has [bread] and an [apple]. They drink orange [juice]. \"Can we [eat] [cake] too?\" asks Kenneth. \"No [cake] today, but you can have one [cookie],\" says Mom.",
+   "zh": "午饭时间到了。Kenneth非常饿。妈妈做了热汤和米饭。Kira吃面包和一个苹果。他们喝橙汁。“我们也可以吃蛋糕吗？”Kenneth问。“今天没有蛋糕，不过你可以吃一块饼干。”妈妈说。"
+  }
+ },
+ {
+  "title": "My Body",
+  "words": [
+   {
+    "w": "head",
+    "pos": "n.",
+    "zh": "头",
+    "s": "Put a hat on your [head]."
+   },
+   {
+    "w": "hand",
+    "pos": "n.",
+    "zh": "手",
+    "s": "Raise your [hand]."
+   },
+   {
+    "w": "foot",
+    "pos": "n.",
+    "zh": "脚",
+    "s": "My [foot] is in the shoe."
+   },
+   {
+    "w": "eye",
+    "pos": "n.",
+    "zh": "眼睛",
+    "s": "Close one [eye]."
+   },
+   {
+    "w": "ear",
+    "pos": "n.",
+    "zh": "耳朵",
+    "s": "I hear with my [ear]."
+   },
+   {
+    "w": "nose",
+    "pos": "n.",
+    "zh": "鼻子",
+    "s": "The clown has a red [nose]."
+   },
+   {
+    "w": "mouth",
+    "pos": "n.",
+    "zh": "嘴",
+    "s": "Open your [mouth]."
+   },
+   {
+    "w": "leg",
+    "pos": "n.",
+    "zh": "腿",
+    "s": "The table has one long [leg]."
+   },
+   {
+    "w": "clap",
+    "pos": "v.",
+    "zh": "拍手",
+    "s": "Let's [clap] for the song!"
+   },
+   {
+    "w": "jump",
+    "pos": "v.",
+    "zh": "跳",
+    "s": "Frogs can [jump] high."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth play a game. \"Touch your [head]!\" says Kira. Kenneth points to his [eyes], [ears], [nose], and [mouth]. \"Now [clap] your [hands]!\" says Kira. They [jump] up and down on one [leg]. Then Kenneth stamps his [foot] and laughs.",
+   "zh": "Kira和Kenneth玩一个游戏。“摸摸你的头！”Kira说。Kenneth指了指他的眼睛、耳朵、鼻子和嘴巴。“现在拍拍手！”Kira说。他们单腿上下跳。然后Kenneth跺了跺脚，哈哈大笑。"
+  }
+ },
+ {
+  "title": "At the Park",
+  "words": [
+   {
+    "w": "park",
+    "pos": "n.",
+    "zh": "公园",
+    "s": "We play in the [park]."
+   },
+   {
+    "w": "swing",
+    "pos": "n.",
+    "zh": "秋千",
+    "s": "I sit on the [swing]."
+   },
+   {
+    "w": "slide",
+    "pos": "n.",
+    "zh": "滑梯",
+    "s": "The [slide] is fun."
+   },
+   {
+    "w": "ball",
+    "pos": "n.",
+    "zh": "球",
+    "s": "Throw the [ball] to me."
+   },
+   {
+    "w": "kite",
+    "pos": "n.",
+    "zh": "风筝",
+    "s": "My [kite] is in the sky."
+   },
+   {
+    "w": "tree",
+    "pos": "n.",
+    "zh": "树",
+    "s": "The [tree] is tall."
+   },
+   {
+    "w": "run",
+    "pos": "v.",
+    "zh": "跑",
+    "s": "I can [run] fast."
+   },
+   {
+    "w": "sun",
+    "pos": "n.",
+    "zh": "太阳",
+    "s": "The [sun] is bright."
+   },
+   {
+    "w": "sand",
+    "pos": "n.",
+    "zh": "沙子",
+    "s": "We dig in the [sand]."
+   },
+   {
+    "w": "fly",
+    "pos": "v.",
+    "zh": "飞",
+    "s": "Birds [fly] in the sky."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth go to the [park]. The [sun] is hot. Kenneth goes down the [slide]. Kira sits on the [swing]. They [run] with a red [ball]. Kira makes her [kite] [fly] high. Oh no, it is stuck in a [tree]! Then Kenneth digs in the [sand].",
+   "zh": "Kira和Kenneth去公园。太阳很热。Kenneth从滑梯上滑下来。Kira坐在秋千上。他们拿着一个红色的球奔跑。Kira让她的风筝高高地飞起来。哎呀，风筝卡在树上了！然后Kenneth在沙子里挖来挖去。"
+  }
+ },
+ {
+  "title": "Colors and Shapes",
+  "words": [
+   {
+    "w": "red",
+    "pos": "adj.",
+    "zh": "红色的",
+    "s": "I have a [red] hat."
+   },
+   {
+    "w": "blue",
+    "pos": "adj.",
+    "zh": "蓝色的",
+    "s": "The sky is [blue]."
+   },
+   {
+    "w": "green",
+    "pos": "adj.",
+    "zh": "绿色的",
+    "s": "Grass is [green]."
+   },
+   {
+    "w": "yellow",
+    "pos": "adj.",
+    "zh": "黄色的",
+    "s": "The banana is [yellow]."
+   },
+   {
+    "w": "circle",
+    "pos": "n.",
+    "zh": "圆形",
+    "s": "Draw a [circle]."
+   },
+   {
+    "w": "square",
+    "pos": "n.",
+    "zh": "正方形",
+    "s": "A [square] has four sides."
+   },
+   {
+    "w": "star",
+    "pos": "n.",
+    "zh": "星星；星形",
+    "s": "I see a [star] in the sky."
+   },
+   {
+    "w": "box",
+    "pos": "n.",
+    "zh": "盒子",
+    "s": "The toys are in the [box]."
+   },
+   {
+    "w": "big",
+    "pos": "adj.",
+    "zh": "大的",
+    "s": "An elephant is [big]."
+   },
+   {
+    "w": "small",
+    "pos": "adj.",
+    "zh": "小的",
+    "s": "A mouse is [small]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth draw pictures. Kira draws a [red] [circle]. Kenneth draws a [blue] [square]. \"Look, a [yellow] [star]!\" says Kira. Kenneth puts his [green] crayons in a [big] [box]. Kira puts hers in a [small] one.",
+   "zh": "Kira和Kenneth在画画。Kira画了一个红色的圆。Kenneth画了一个蓝色的正方形。“看，一颗黄色的星星！”Kira说。Kenneth把他的绿色蜡笔放进一个大盒子里。Kira把她的放进一个小盒子里。"
+  }
+ },
+ {
+  "title": "Bugs",
+  "words": [
+   {
+    "w": "bug",
+    "pos": "n.",
+    "zh": "虫子",
+    "s": "A [bug] is on my arm."
+   },
+   {
+    "w": "ant",
+    "pos": "n.",
+    "zh": "蚂蚁",
+    "s": "The [ant] carries food."
+   },
+   {
+    "w": "bee",
+    "pos": "n.",
+    "zh": "蜜蜂",
+    "s": "A [bee] makes honey."
+   },
+   {
+    "w": "spider",
+    "pos": "n.",
+    "zh": "蜘蛛",
+    "s": "The [spider] has eight legs."
+   },
+   {
+    "w": "web",
+    "pos": "n.",
+    "zh": "网；蜘蛛网",
+    "s": "Look at the [web]!"
+   },
+   {
+    "w": "wing",
+    "pos": "n.",
+    "zh": "翅膀",
+    "s": "The bird has a broken [wing]."
+   },
+   {
+    "w": "crawl",
+    "pos": "v.",
+    "zh": "爬",
+    "s": "Babies [crawl] on the floor."
+   },
+   {
+    "w": "hop",
+    "pos": "v.",
+    "zh": "单脚跳；蹦跳",
+    "s": "Rabbits [hop] in the grass."
+   },
+   {
+    "w": "tiny",
+    "pos": "adj.",
+    "zh": "极小的",
+    "s": "The ant is [tiny]."
+   },
+   {
+    "w": "leaf",
+    "pos": "n.",
+    "zh": "叶子",
+    "s": "A green [leaf] falls down."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth look for a [bug] in the yard. They see a [tiny] [ant]. It can [crawl] up a [leaf]. A [bee] flies by and buzzes its [wings]. A [spider] makes a [web] on the fence. Then a grasshopper starts to [hop]! Kenneth [hops] too.",
+   "zh": "Kira和Kenneth在院子里找虫子。他们看到一只小小的蚂蚁。它会爬上一片叶子。一只蜜蜂飞过，嗡嗡地扇着翅膀。一只蜘蛛在篱笆上织网。然后一只蚱蜢开始蹦跳！Kenneth也跟着跳。"
+  }
+ }
+]

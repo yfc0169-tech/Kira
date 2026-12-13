@@ -1,0 +1,554 @@
+[
+ {
+  "title": "Habitats",
+  "words": [
+   {
+    "w": "habitat",
+    "pos": "n.",
+    "zh": "栖息地",
+    "s": "A pond is a [habitat] for frogs."
+   },
+   {
+    "w": "desert",
+    "pos": "n.",
+    "zh": "沙漠",
+    "s": "It rarely rains in the [desert]."
+   },
+   {
+    "w": "forest",
+    "pos": "n.",
+    "zh": "森林",
+    "s": "Many deer live in the [forest]."
+   },
+   {
+    "w": "pond",
+    "pos": "n.",
+    "zh": "池塘",
+    "s": "Ducks swim in the [pond]."
+   },
+   {
+    "w": "Arctic",
+    "pos": "n.",
+    "zh": "北极地区",
+    "s": "Polar bears live in the [Arctic]."
+   },
+   {
+    "w": "rainforest",
+    "pos": "n.",
+    "zh": "雨林",
+    "s": "Parrots live in the [rainforest]."
+   },
+   {
+    "w": "shelter",
+    "pos": "n.",
+    "zh": "庇护所；住所",
+    "s": "A cave gives bats [shelter]."
+   },
+   {
+    "w": "survive",
+    "pos": "v.",
+    "zh": "生存；存活",
+    "s": "Plants need water to [survive]."
+   },
+   {
+    "w": "camel",
+    "pos": "n.",
+    "zh": "骆驼",
+    "s": "A [camel] can walk across the sand for days."
+   },
+   {
+    "w": "adapt",
+    "pos": "v.",
+    "zh": "适应",
+    "s": "Animals [adapt] to cold weather."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth read a book about [habitats]. A [habitat] is a home where animals find food, water, and [shelter]. In the dry [desert], a [camel] can go for days without a drink. In the [forest], deer hide among the trees. Frogs and fish live in a [pond]. In the hot, wet [rainforest], monkeys swing from vines. In the icy [Arctic], polar bears have thick fur. Animals [adapt] to their homes so they can [survive].",
+   "zh": "Kira和Kenneth读了一本关于栖息地的书。栖息地是动物找到食物、水和住所的家。在干燥的沙漠里，骆驼可以好几天不喝水。在森林里，鹿躲在树丛中。青蛙和鱼生活在池塘里。在炎热潮湿的雨林里，猴子在藤蔓间荡来荡去。在冰天雪地的北极，北极熊长着厚厚的毛。动物们适应自己的家园，这样才能生存下去。"
+  }
+ },
+ {
+  "title": "Solar System",
+  "words": [
+   {
+    "w": "planet",
+    "pos": "n.",
+    "zh": "行星",
+    "s": "Mars is a red [planet]."
+   },
+   {
+    "w": "orbit",
+    "pos": "v.",
+    "zh": "绕……运行",
+    "s": "The Moon [orbits] Earth."
+   },
+   {
+    "w": "moon",
+    "pos": "n.",
+    "zh": "月亮；卫星",
+    "s": "The [moon] is full tonight."
+   },
+   {
+    "w": "Earth",
+    "pos": "n.",
+    "zh": "地球",
+    "s": "We live on [Earth]."
+   },
+   {
+    "w": "telescope",
+    "pos": "n.",
+    "zh": "望远镜",
+    "s": "I look at the stars with a [telescope]."
+   },
+   {
+    "w": "gravity",
+    "pos": "n.",
+    "zh": "重力；引力",
+    "s": "[Gravity] pulls the ball down."
+   },
+   {
+    "w": "astronaut",
+    "pos": "n.",
+    "zh": "宇航员",
+    "s": "The [astronaut] floats in space."
+   },
+   {
+    "w": "rocket",
+    "pos": "n.",
+    "zh": "火箭",
+    "s": "The [rocket] blasts off into space."
+   },
+   {
+    "w": "comet",
+    "pos": "n.",
+    "zh": "彗星",
+    "s": "A [comet] has a long, bright tail."
+   },
+   {
+    "w": "crater",
+    "pos": "n.",
+    "zh": "陨石坑",
+    "s": "A rock from space made a big [crater]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth look through a [telescope] at night. They see the [moon] and its round [craters]. \"[Earth] is the [planet] we live on,\" says Kira. \"It [orbits] the Sun.\" Kenneth spots a [comet] with a bright tail. \"I want to be an [astronaut]!\" he says. \"You will need a big [rocket] to get away from [Earth]'s [gravity],\" Kira laughs.",
+   "zh": "Kira和Kenneth晚上用望远镜观察天空。他们看到了月亮和上面圆圆的陨石坑。“地球是我们居住的行星，”Kira说，“它绕着太阳转。”Kenneth发现了一颗拖着亮尾巴的彗星。“我想当宇航员！”他说。“那你需要一枚大火箭才能摆脱地球的引力。”Kira笑着说。"
+  }
+ },
+ {
+  "title": "Fables",
+  "words": [
+   {
+    "w": "fable",
+    "pos": "n.",
+    "zh": "寓言",
+    "s": "A [fable] often has talking animals."
+   },
+   {
+    "w": "fox",
+    "pos": "n.",
+    "zh": "狐狸",
+    "s": "The [fox] has a bushy tail."
+   },
+   {
+    "w": "tortoise",
+    "pos": "n.",
+    "zh": "乌龟（陆龟）",
+    "s": "The [tortoise] moves very slowly."
+   },
+   {
+    "w": "hare",
+    "pos": "n.",
+    "zh": "野兔",
+    "s": "The [hare] can run very fast."
+   },
+   {
+    "w": "lesson",
+    "pos": "n.",
+    "zh": "教训；课",
+    "s": "I learned a [lesson] today."
+   },
+   {
+    "w": "moral",
+    "pos": "n.",
+    "zh": "寓意",
+    "s": "The [moral] of the story is to be honest."
+   },
+   {
+    "w": "clever",
+    "pos": "adj.",
+    "zh": "聪明的",
+    "s": "The [clever] girl solves the puzzle."
+   },
+   {
+    "w": "greedy",
+    "pos": "adj.",
+    "zh": "贪婪的",
+    "s": "The [greedy] dog wants all the bones."
+   },
+   {
+    "w": "race",
+    "pos": "n.",
+    "zh": "赛跑；比赛",
+    "s": "Who will win the [race]?"
+   },
+   {
+    "w": "patient",
+    "pos": "adj.",
+    "zh": "有耐心的",
+    "s": "Be [patient] and wait your turn."
+   }
+  ],
+  "story": {
+   "en": "Kira reads Kenneth a [fable]. In the story, a fast [hare] and a slow [tortoise] have a [race]. The [hare] is sure he will win, so he takes a nap. The [tortoise] is [patient] and keeps walking, and he wins! Next, Kira reads about a [clever] [fox] who tricks a [greedy] crow. \"Every story teaches a [lesson],\" says Kira. Kenneth thinks and says, \"The [moral] is: slow and steady wins!\"",
+   "zh": "Kira给Kenneth读了一则寓言。故事里，一只跑得快的野兔和一只爬得慢的乌龟赛跑。野兔确信自己会赢，就睡了一觉。乌龟很有耐心，一直往前走，结果它赢了！接着，Kira又读了一只聪明的狐狸骗了一只贪心的乌鸦的故事。“每个故事都教给我们一个道理。”Kira说。Kenneth想了想说：“寓意就是：慢而稳就能赢！”"
+  }
+ },
+ {
+  "title": "Our Community",
+  "words": [
+   {
+    "w": "community",
+    "pos": "n.",
+    "zh": "社区",
+    "s": "Our [community] has a new park."
+   },
+   {
+    "w": "mayor",
+    "pos": "n.",
+    "zh": "市长；镇长",
+    "s": "The [mayor] gives a speech."
+   },
+   {
+    "w": "vote",
+    "pos": "v.",
+    "zh": "投票",
+    "s": "Adults [vote] for their leaders."
+   },
+   {
+    "w": "citizen",
+    "pos": "n.",
+    "zh": "公民；市民",
+    "s": "A good [citizen] follows the rules."
+   },
+   {
+    "w": "law",
+    "pos": "n.",
+    "zh": "法律",
+    "s": "It is against the [law] to litter."
+   },
+   {
+    "w": "volunteer",
+    "pos": "v.",
+    "zh": "做志愿者",
+    "s": "We [volunteer] at the animal shelter."
+   },
+   {
+    "w": "government",
+    "pos": "n.",
+    "zh": "政府",
+    "s": "The [government] builds roads and schools."
+   },
+   {
+    "w": "respect",
+    "pos": "n.",
+    "zh": "尊重",
+    "s": "Show [respect] to your elders."
+   },
+   {
+    "w": "map",
+    "pos": "n.",
+    "zh": "地图",
+    "s": "Find our town on the [map]."
+   },
+   {
+    "w": "holiday",
+    "pos": "n.",
+    "zh": "节日；假日",
+    "s": "New Year is a happy [holiday]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth live in a friendly [community]. The town has a [mayor] who leads the local [government]. Grown-up [citizens] [vote] to choose her. Everyone must follow the [law]. On Saturday, Kira and Kenneth [volunteer] at the food bank. Mom shows them their town on a [map]. \"When we help others, we show [respect],\" says Mom. On the town [holiday], everyone joins a big parade.",
+   "zh": "Kira和Kenneth住在一个友好的社区里。镇上有一位镇长，她领导着当地政府。成年的市民投票选出了她。每个人都必须遵守法律。星期六，Kira和Kenneth去食物银行做志愿者。妈妈在地图上给他们看他们的小镇。“我们帮助别人，就是在表达尊重。”妈妈说。在小镇的节日里，大家都参加了盛大的游行。"
+  }
+ },
+ {
+  "title": "Rocks and Minerals",
+  "words": [
+   {
+    "w": "rock",
+    "pos": "n.",
+    "zh": "岩石；石头",
+    "s": "I sit on a big [rock]."
+   },
+   {
+    "w": "mineral",
+    "pos": "n.",
+    "zh": "矿物",
+    "s": "Salt is a [mineral]."
+   },
+   {
+    "w": "pebble",
+    "pos": "n.",
+    "zh": "鹅卵石；小石子",
+    "s": "He throws a [pebble] into the lake."
+   },
+   {
+    "w": "boulder",
+    "pos": "n.",
+    "zh": "巨石",
+    "s": "The [boulder] is too heavy to lift."
+   },
+   {
+    "w": "crystal",
+    "pos": "n.",
+    "zh": "晶体；水晶",
+    "s": "The [crystal] shines in the light."
+   },
+   {
+    "w": "fossil",
+    "pos": "n.",
+    "zh": "化石",
+    "s": "We saw a dinosaur [fossil] at the museum."
+   },
+   {
+    "w": "layer",
+    "pos": "n.",
+    "zh": "层",
+    "s": "The cake has a [layer] of cream."
+   },
+   {
+    "w": "erode",
+    "pos": "v.",
+    "zh": "侵蚀",
+    "s": "Rivers [erode] the land over time."
+   },
+   {
+    "w": "collect",
+    "pos": "v.",
+    "zh": "收集",
+    "s": "I [collect] stickers."
+   },
+   {
+    "w": "rough",
+    "pos": "adj.",
+    "zh": "粗糙的",
+    "s": "The bark of the tree is [rough]."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth like to [collect] [rocks]. Kenneth finds a smooth [pebble] in the creek. Kira finds a [rough] stone with a shiny [crystal] inside. \"That is a [mineral],\" says Kira. Near a cliff, they see a giant [boulder] and many [layers] of stone. Wind and water slowly [erode] the cliff. Then Kenneth shouts, \"I found a [fossil]!\"",
+   "zh": "Kira和Kenneth喜欢收集石头。Kenneth在小溪里找到一颗光滑的鹅卵石。Kira找到一块粗糙的石头，里面有一颗闪亮的晶体。“那是一种矿物。”Kira说。在悬崖附近，他们看到一块巨大的石头和许多层岩石。风和水慢慢地侵蚀着悬崖。这时Kenneth大喊：“我找到了一块化石！”"
+  }
+ },
+ {
+  "title": "Inventors",
+  "words": [
+   {
+    "w": "invent",
+    "pos": "v.",
+    "zh": "发明",
+    "s": "Who [invented] the telephone?"
+   },
+   {
+    "w": "idea",
+    "pos": "n.",
+    "zh": "主意；想法",
+    "s": "That is a great [idea]!"
+   },
+   {
+    "w": "machine",
+    "pos": "n.",
+    "zh": "机器",
+    "s": "The washing [machine] cleans our clothes."
+   },
+   {
+    "w": "wheel",
+    "pos": "n.",
+    "zh": "轮子",
+    "s": "The front [wheel] of my bike is flat."
+   },
+   {
+    "w": "bulb",
+    "pos": "n.",
+    "zh": "灯泡",
+    "s": "The light [bulb] is very bright."
+   },
+   {
+    "w": "electricity",
+    "pos": "n.",
+    "zh": "电",
+    "s": "Lamps need [electricity] to work."
+   },
+   {
+    "w": "design",
+    "pos": "n.",
+    "zh": "设计；设计图",
+    "s": "Look at my [design] for a new toy."
+   },
+   {
+    "w": "build",
+    "pos": "v.",
+    "zh": "建造；搭建",
+    "s": "Let's [build] a tower with blocks."
+   },
+   {
+    "w": "test",
+    "pos": "v.",
+    "zh": "测试；试验",
+    "s": "We [test] the boat in the bathtub."
+   },
+   {
+    "w": "solve",
+    "pos": "v.",
+    "zh": "解决",
+    "s": "Can you [solve] this problem?"
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth want to [invent] something new. Kenneth has an [idea]: a [machine] that cleans his room! First, Kira draws a [design] on paper. They [build] it with a box and four [wheels]. They add a small light [bulb] that runs on [electricity] from a battery. When they [test] it, it rolls but does not clean. \"We will [solve] this problem,\" says Kira.",
+   "zh": "Kira和Kenneth想发明一样新东西。Kenneth有一个主意：一台能打扫他房间的机器！首先，Kira在纸上画了一张设计图。他们用一个盒子和四个轮子把它搭了起来。他们还装了一个小灯泡，用电池供电。他们测试的时候，机器会滚动，却不会打扫。“我们会解决这个问题的。”Kira说。"
+  }
+ },
+ {
+  "title": "Taking Care of Earth",
+  "words": [
+   {
+    "w": "recycle",
+    "pos": "v.",
+    "zh": "回收利用",
+    "s": "We [recycle] old newspapers."
+   },
+   {
+    "w": "trash",
+    "pos": "n.",
+    "zh": "垃圾",
+    "s": "Put the [trash] in the can."
+   },
+   {
+    "w": "pollution",
+    "pos": "n.",
+    "zh": "污染",
+    "s": "Cars cause air [pollution]."
+   },
+   {
+    "w": "energy",
+    "pos": "n.",
+    "zh": "能源；能量",
+    "s": "Turn off the lights to save [energy]."
+   },
+   {
+    "w": "reuse",
+    "pos": "v.",
+    "zh": "重复使用",
+    "s": "We can [reuse] this bag."
+   },
+   {
+    "w": "protect",
+    "pos": "v.",
+    "zh": "保护",
+    "s": "Helmets [protect] our heads."
+   },
+   {
+    "w": "environment",
+    "pos": "n.",
+    "zh": "环境",
+    "s": "We must keep our [environment] clean."
+   },
+   {
+    "w": "plastic",
+    "pos": "n.",
+    "zh": "塑料",
+    "s": "This cup is made of [plastic]."
+   },
+   {
+    "w": "nature",
+    "pos": "n.",
+    "zh": "大自然",
+    "s": "I love to walk in [nature]."
+   },
+   {
+    "w": "waste",
+    "pos": "v.",
+    "zh": "浪费",
+    "s": "Don't [waste] water."
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth want to [protect] the [environment]. They pick up [trash] at the park. They [recycle] cans and paper. Kenneth puts [plastic] bottles in the blue bin. Kira likes to [reuse] old jars to hold crayons. \"Too much [pollution] hurts [nature],\" she says. They turn off the lights to save [energy] and try not to [waste] food.",
+   "zh": "Kira和Kenneth想保护环境。他们在公园里捡垃圾。他们回收易拉罐和纸张。Kenneth把塑料瓶放进蓝色的回收箱。Kira喜欢重复利用旧罐子来装蜡笔。“太多的污染会伤害大自然。”她说。他们关掉电灯来节约能源，还尽量不浪费食物。"
+  }
+ },
+ {
+  "title": "Forces and Motion",
+  "words": [
+   {
+    "w": "force",
+    "pos": "n.",
+    "zh": "力",
+    "s": "A [force] can make things move."
+   },
+   {
+    "w": "push",
+    "pos": "v.",
+    "zh": "推",
+    "s": "[Push] the door to open it."
+   },
+   {
+    "w": "pull",
+    "pos": "v.",
+    "zh": "拉",
+    "s": "[Pull] the wagon up the hill."
+   },
+   {
+    "w": "motion",
+    "pos": "n.",
+    "zh": "运动",
+    "s": "The car is in [motion]."
+   },
+   {
+    "w": "speed",
+    "pos": "n.",
+    "zh": "速度",
+    "s": "The train goes at a high [speed]."
+   },
+   {
+    "w": "friction",
+    "pos": "n.",
+    "zh": "摩擦力",
+    "s": "[Friction] helps our shoes grip the floor."
+   },
+   {
+    "w": "magnet",
+    "pos": "n.",
+    "zh": "磁铁",
+    "s": "A [magnet] sticks to the fridge."
+   },
+   {
+    "w": "attract",
+    "pos": "v.",
+    "zh": "吸引",
+    "s": "Magnets [attract] iron."
+   },
+   {
+    "w": "ramp",
+    "pos": "n.",
+    "zh": "斜坡",
+    "s": "The ball rolls down the [ramp]."
+   },
+   {
+    "w": "direction",
+    "pos": "n.",
+    "zh": "方向",
+    "s": "Which [direction] is north?"
+   }
+  ],
+  "story": {
+   "en": "Kira and Kenneth learn about [force] and [motion]. A [push] or a [pull] can make things move. Kenneth rolls a toy car down a [ramp]. It gains [speed] as it goes. On the carpet, [friction] slows the car down. Then Kira holds a [magnet] near a paper clip. The [magnet] can [attract] the clip. The clip changes [direction] and jumps right to it!",
+   "zh": "Kira和Kenneth学习力和运动。推或拉都能让物体动起来。Kenneth让一辆玩具车从斜坡上滚下来。它越滚越快。在地毯上，摩擦力让小车慢了下来。接着，Kira把一块磁铁靠近一枚回形针。磁铁能吸引回形针。回形针改变了方向，一下子跳到了磁铁上！"
+  }
+ }
+]
