@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kira英语">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff6fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Kira 的英语乐园</title>
+<meta name="description" content="Kira's English word trainer: learn each textbook unit's words through cards, quizzes, spelling, a story and a balloon game. Every wrong word comes back until all are right.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap');
+:root{--bg:#fff6fb;--ink:#3b2453;--mute:#8a7898;--pink:#ff5fa2;--purple:#8b5cf6;--teal:#14b8a6;--gold:#f59e0b;--red:#ef4444;--green:#22c55e;--card:#fff;--line:#f1dcea}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 10% 0%,#ffe1f0 0,transparent 40%),radial-gradient(circle at 100% 30%,#e9ddff 0,transparent 40%),var(--bg);color:var(--ink);font-family:Nunito,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-weight:600}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,.flip,.sky,.unit,.step{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (hover:none){.unit:hover{transform:none}.opt:hover{border-color:#eadcff}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tile{background:#ede9fe;color:var(--ink);border-radius:12px;min-width:52px;height:56px;font-size:26px;font-weight:900;box-shadow:0 3px 0 #c4b5fd}
+.tile.del{background:#fee2e2;box-shadow:0 3px 0 #fca5a5;min-width:80px;font-size:20px}
+.tile:active{transform:translateY(2px);box-shadow:none}
+.wrap{max-width:900px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header h1{font-size:26px;margin:0;font-weight:900;flex:1}
+header h1 small{display:block;font-size:14px;color:var(--mute);font-weight:700}
+.pill{background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 2px 0 var(--line);font-weight:900}
+.back{background:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 3px 0 var(--line);font-weight:800;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.unit{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line);text-align:left;color:var(--ink);transition:transform .1s}
+.unit:hover{transform:translateY(-2px)}
+.unit .u{font-size:13px;color:#fff;background:var(--purple);border-radius:8px;padding:2px 8px;display:inline-block;font-weight:900}
+.unit h3{margin:8px 0 2px;font-size:20px}
+.unit .ws{color:var(--mute);font-size:13px;line-height:1.4;height:36px;overflow:hidden}
+.bar{height:10px;background:#f3e8f1;border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:9px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.step{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 0 var(--line);text-align:left;color:var(--ink);position:relative}
+.step b{font-size:18px;display:block}
+.step span{font-size:13px;color:var(--mute)}
+.step .n{position:absolute;right:12px;top:10px;font-size:22px}
+.step.big{grid-column:1/-1;background:linear-gradient(120deg,#ff7eb6,#a78bfa);color:#fff}
+.step.big span{color:#fff;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chip{background:#fff;border-radius:10px;padding:4px 10px;font-size:14px;box-shadow:0 2px 0 var(--line)}
+.chip.ok{background:#dcfce7}.chip.bad{background:#fee2e2}
+.panel{background:#fff;border-radius:24px;padding:22px;box-shadow:0 5px 0 var(--line)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.top .t{font-weight:900;font-size:18px;flex:1}
+.retry{background:#fff1c2;color:#92400e;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:900}
+.prompt{text-align:center;margin:10px 0 18px}
+.prompt .big{font-size:46px;font-weight:900;letter-spacing:.5px;word-break:break-word}
+.prompt .zh{font-size:34px;font-weight:900}
+.prompt .pos{color:var(--purple);font-size:16px;font-weight:900}
+.say{background:#ede9fe;border-radius:50%;width:46px;height:46px;font-size:22px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#faf5ff;border:3px solid #eadcff;border-radius:16px;padding:16px 10px;font-size:22px;font-weight:800;color:var(--ink);min-height:70px}
+.opt:hover{border-color:var(--purple)}
+.opt.right{background:#dcfce7;border-color:var(--green)}
+.opt.wrong{background:#fee2e2;border-color:var(--red);animation:shake .3s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{min-height:30px;text-align:center;font-weight:900;margin-top:12px;font-size:18px}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.sent{font-size:22px;line-height:1.6;text-align:center;margin:10px 0 18px}
+.sent em{font-style:normal;color:var(--pink);font-weight:900}
+.sent .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--purple);color:var(--purple)}
+.flip{perspective:1200px;margin:10px auto 18px;max-width:560px;height:290px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.face.f{background:linear-gradient(135deg,#ffe4f1,#ede9fe)}
+.face.b{background:linear-gradient(135deg,#e0f2fe,#fce7f3);transform:rotateY(180deg)}
+.face .hint{color:var(--mute);font-size:14px;margin-top:10px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--purple);color:#fff;border-radius:16px;padding:14px 22px;font-size:19px;font-weight:900;box-shadow:0 4px 0 #6d28d9}
+.btn.pink{background:var(--pink);box-shadow:0 4px 0 #db2777}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #15803d}
+.btn.gray{background:#e5e7eb;color:var(--ink);box-shadow:0 4px 0 #cbd5e1}
+.btn:active{transform:translateY(2px);box-shadow:none}
+input.spell{font:inherit;font-size:34px;font-weight:900;text-align:center;width:100%;max-width:480px;padding:12px;border-radius:16px;border:3px solid #eadcff;outline:none;color:var(--ink);letter-spacing:2px}
+input.spell:focus{border-color:var(--purple)}
+input.spell::placeholder{font-size:20px;letter-spacing:0;color:#b9a8c9}
+input.spell.no{border-color:var(--red);background:#fff5f5}
+.answer{font-size:30px;font-weight:900;color:var(--green);letter-spacing:2px}
+.story{font-size:21px;line-height:1.9}
+.story em{font-style:normal;color:#be185d;background:#ffe4f1;border-radius:6px;padding:0 4px;cursor:pointer;font-weight:900}
+.story .w{cursor:pointer;border-radius:4px}.story .w:hover{background:#ede9fe}
+.storyzh{font-size:17px;line-height:1.8;color:#5b4a6b;background:#faf5ff;border-radius:14px;padding:12px 16px;margin-top:14px}
+/* balloon game */
+.sky{position:relative;height:460px;border-radius:22px;overflow:hidden;background:linear-gradient(#bfe6ff,#e9f6ff 60%,#c7f0d8);user-select:none}
+.sky .q{position:absolute;left:0;right:0;top:10px;text-align:center;z-index:5}
+.sky .q b{background:#fffc;border-radius:14px;padding:6px 18px;font-size:28px;font-weight:900;display:inline-block}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.85}
+.bal{position:absolute;width:128px;height:150px;margin-left:-64px;cursor:pointer;z-index:3}
+.bal .body{width:128px;height:128px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;text-shadow:0 1px 2px #0005;box-shadow:inset -12px -14px 0 #0002,inset 10px 10px 0 #fff3;padding:6px;text-align:center;word-break:break-word;line-height:1.1}
+.bal .str{position:absolute;left:63px;top:126px;width:2px;height:40px;background:#8886}
+.bal.pop .body{animation:pop .35s forwards}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+.bal.bad{opacity:.45;filter:grayscale(1)}
+.bal.show .body{outline:5px solid #facc15;outline-offset:3px}
+.hud{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);font-weight:900;font-size:24px;z-index:6;pointer-events:none}
+.sum{text-align:center}
+.sum .stars{font-size:48px}
+.sum h2{margin:6px 0}
+.mascot{width:64px;height:64px;flex:none}
+.empty{color:var(--mute);text-align:center;padding:20px}
+@media (max-width:560px){.prompt .big{font-size:34px}.opt{font-size:18px}.bal{width:100px;margin-left:-50px}.bal .body{width:100px;height:100px;font-size:15px}.bal .str{left:49px;top:98px}}
+@media (max-width:430px){.bal{width:80px;height:110px;margin-left:-40px}.bal .body{width:80px;height:80px;font-size:13px;padding:4px}.bal .str{left:39px;top:78px;height:30px}.sky{height:440px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// Kira 的英语单词 — transcribed from the textbook photos (word|词性|中文|book sentence with [highlighted form])
+window.LESSONS=[
+{id:'u3a',unit:'Unit 3',title:'Travel',page:20,words:`
+rail|n.|铁路|I traveled by [rail] to get to the stadium.
+reserve|v.|预订|We needed to [reserve] our tickets before we could get on the train.
+resort|n.|度假村|I relaxed by the pool at the [resort] we stayed at on our trip.
+route|n.|路线|The [route] to get to my aunt's house had a lot of turns.
+sailor|n.|水手|My uncle is a [sailor] on his friend's sailboat.
+souvenir|n.|纪念品|I bought a [souvenir] to bring to my parents.
+tourism|n.|旅游业|[Tourism] is the most popular reason people visit Spain.
+transportation|n.|交通运输|I can take public [transportation] to get to work.
+tropical|adj.|热带的|I put this [tropical] scene on my phone to remind me of our vacation.
+wander|v.|漫步；闲逛|My mother wanted to [wander] through the town.`,
+story:{en:`Kira wanted to [wander] far, far away. Dad helped her [reserve] two train tickets, and they traveled by [rail] to a [tropical] [resort]. The [route] was long, but train [transportation] was fun. On the beach they met an old [sailor] with a parrot. "[Tourism] makes this island busy," he said. Kira bought a shell [souvenir] for Kenneth.`,
+zh:`Kira 想去很远很远的地方漫步。爸爸帮她预订了两张火车票，他们坐火车去了一个热带度假村。路线很长，但坐火车很好玩。在海滩上，他们遇到一位带着鹦鹉的老水手。“旅游业让这个小岛很热闹。”他说。Kira 给 Kenneth 买了一个贝壳纪念品。`}},
+
+{id:'u4a',unit:'Unit 4',title:'Travel',page:24,words:`
+abroad|adv.|在国外；到国外|Cassie traveled [abroad] to learn about a new culture.
+ahead|adv.|在前面|There were lots of people [ahead] of me in the security line.
+aircraft|n.|飞机；飞行器|This [aircraft] needs servicing before it can fly again.
+baggage|n.|行李|We had to wait for our [baggage] before we could go home.
+campsite|n.|露营地|Our [campsite] was very simple and very peaceful.
+cruise|v.|乘船游览|I would like to [cruise] across the ocean and just relax.
+destination|n.|目的地|This was the only bus I could take to get to my [destination].
+fuel|n.|燃料|I had to put [fuel] in the car before we could continue our trip.
+jet|n.|喷气式飞机|My CEO flew us to Tokyo on his private [jet].
+lane|n.|车道|This highway has three [lanes] going each way.`,
+story:{en:`Kira and Kenneth went [abroad] on a big [jet]. The [aircraft] was full, and many people were [ahead] of them in line. After the flight, they waited for their [baggage]. Then Dad drove in the fast [lane] until the car needed [fuel]. Their [destination] was a quiet [campsite] by the sea. Tomorrow they will [cruise] to a tiny island!`,
+zh:`Kira 和 Kenneth 坐着一架大喷气式飞机去了国外。飞机上坐满了人，排队时他们前面有很多人。下飞机后，他们等着拿行李。然后爸爸在快车道上开车，一直开到车子需要加燃料。他们的目的地是海边一个安静的露营地。明天他们要坐船去游览一个小小的岛！`}},
+
+{id:'u4b',unit:'Unit 4',title:'Travel',page:26,words:`
+launch|v.|发射|The rocket was [launched] into the sky.
+motor|n.|发动机；马达|The mechanic had to fix the [motor] because my car wouldn't start.
+rush|v.|赶紧；匆忙|We had to [rush] to the gate so we wouldn't miss our flight.
+signal|n.|信号|The man gave the pilot a [signal] as she approached the gate.
+southern|adj.|南部的；南方的|South Africa is at the [southern] end of the continent.
+steer|v.|驾驶；掌方向|The car was hard to [steer] in the high winds.
+tunnel|n.|隧道|The longest [tunnel] in the world is under the Swiss Alps.
+vehicle|n.|车辆；交通工具|A car is only one kind of [vehicle] on the road.
+via|prep.|经由；经过|We could only get to New Zealand [via] Australia.
+western|adj.|西部的；西方的|The [western] part of Africa is shown in blue on this map.`,
+story:{en:`A little robot wanted to see the world. It had a tiny [motor] and a red [signal] light. First it went [via] a long, dark [tunnel]. Then it had to [rush], because a big [vehicle] was coming! It learned to [steer] left and right. It visited the [southern] beaches and the [western] mountains. At last, it watched a rocket [launch] into the sky.`,
+zh:`一个小机器人想去看看世界。它有一个小小的马达和一盏红色的信号灯。它先经过一条又长又黑的隧道。接着它得赶紧跑，因为一辆大车开过来了！它学会了向左、向右掌方向。它去了南部的海滩和西部的大山。最后，它看着一枚火箭发射上了天空。`}},
+
+{id:'u5a',unit:'Unit 5',title:'Work',page:30,words:`
+agent|n.|代理人；经纪人|The real estate [agent] led the family into the empty house.
+apply|v.|申请|I went online to [apply] for the job opening.
+assistant|n.|助手；助理|My sister works as a nursing [assistant] at a home for the elderly.
+chief|n.|首领；长官|The police [chief] spoke to the crowd after the tragedy.
+client|n.|客户|Sarah shook hands with the new [client] she signed up.
+committee|n.|委员会|The [committee] listened as Marianne gave her report.
+editor|n.|编辑|The video [editor] worked with the footage to get it just right.
+full-time|adj.|全职的|Brian stays home with his son [full-time] while his wife works.
+hire|v.|雇用|I need to [hire] another salesperson at my job.
+import|v.|进口|The company has to [import] the needed parts from China.`,
+story:{en:`Kira opened a pretend shop. She needed to [hire] an [assistant], so Kenneth wanted to [apply]. He got the job! He worked [full-time] — the whole afternoon. Their first [client] was Mom. Dad was the [chief] of the shop [committee], and Kenneth was the [editor] of the shop newspaper. They even [import] cookies from Grandma's kitchen. Grandma is their cookie [agent]!`,
+zh:`Kira 开了一家假装的小商店。她需要雇用一个助手，于是 Kenneth 想来申请。他被录用了！他全职工作——整整一个下午。他们的第一位客户是妈妈。爸爸是商店委员会的首领，Kenneth 是商店小报的编辑。他们还从奶奶的厨房“进口”饼干。奶奶就是他们的饼干代理人！`}},
+
+{id:'u5b',unit:'Unit 5',title:'Work',page:32,words:`
+issue|n.|问题；议题|They met to discuss the [issue] of working conditions at the factory.
+manufacture|v.|制造|There are many countries that [manufacture] cars.
+minister|n.|牧师|The [minister] at our wedding listened while we said our vows.
+officer|n.|官员；警官|The police [officer] gave me a warning to slow down.
+priest|n.|神父；牧师|The [priest] said a long and meaningful prayer.
+producer|n.|制片人|She is a very competent [producer].
+production|n.|生产；制作|I work on an automobile [production] line.
+promotion|n.|升职；晋升|Mary was thrilled about getting the [promotion] she'd worked so hard for.
+retire|v.|退休|When I'm old enough to [retire], I want to relax instead of rushing off to work.
+specialist|n.|专家|My brother is a security [specialist] at a large company.`,
+story:{en:`Kira's toy factory has a big [issue]: it can't [manufacture] enough teddy bears! The movie [producer] needs 100 bears for his film. A [specialist] comes and says, "Your [production] line is too slow." A police [officer], a [minister] and a [priest] all help to pack the boxes. The bears are ready! The factory manager gets a [promotion]. Now he can [retire] early and hug teddy bears all day.`,
+zh:`Kira 的玩具工厂遇到一个大问题：它制造不出足够多的泰迪熊！电影制片人的电影需要 100 只熊。一位专家来了，说：“你们的生产线太慢了。”一位警官、一位牧师和一位神父都来帮忙装箱子。熊都准备好了！工厂经理升职了。现在他可以早早退休，整天抱着泰迪熊了。`}},
+
+{id:'u6a',unit:'Unit 6',title:'Work',page:36,words:`
+barber|n.|（男士）理发师|The [barber] trimmed my beard very carefully.
+boss|n.|老板|We listened as our [boss] outlined his new plan of operation.
+capable|adj.|有能力的；能干的|She is a hard worker and very [capable] in her job.
+chart|n.|图表|Ben's [chart] clearly showed how the sale of the stocks increased and decreased.
+contract|n.|合同|Once we signed the [contract], the business was ours.
+debate|n.|辩论|The [debate] focused on who should pay for the changes.
+employ|v.|雇用|Mr. Monroe decided to [employ] me as the company's tech specialist.
+expert|n.|专家；行家|We listened as the [expert] gave his opinion about how to increase our business.
+guide|n.|导游；向导|I'm very happy with my job as a tour [guide].
+profession|n.|职业|I'd like to decide on a [profession] before I take more classes.`,
+story:{en:`Kira is thinking about a [profession] for the future. Maybe a [barber]? Maybe a tour [guide]? In their game, Kenneth is the [boss]. He shows her a [chart] of jobs. "You are [capable] of anything!" he says. Then they have a [debate] about cookies. At last Kenneth decides to [employ] Kira as a cookie [expert]. She signs the [contract] with a pink crayon.`,
+zh:`Kira 在想自己将来要做什么职业。也许当理发师？也许当导游？在他们的游戏里，Kenneth 是老板。他给她看一张职业图表。“你什么都能做！”他说。然后他们为饼干展开了一场辩论。最后 Kenneth 决定雇用 Kira 当饼干专家。她用一支粉色蜡笔签了合同。`}},
+
+{id:'u6b',unit:'Unit 6',title:'Work',page:38,words:`
+profit|n.|利润|I'm going to spend the [profit] I made when I sold my business.
+promote|v.|推广；宣传|The company sent out an ad to [promote] its new discounts.
+report|n.|报告|All of the information I gathered went into my [report].
+responsibility|n.|责任|It was our group's [responsibility] to clean up the company grounds.
+schedule|n.|日程表；时间表|I added one more task to my very busy [schedule].
+servant|n.|仆人|She has [servants] who do all of her household chores for her.
+signature|n.|签名|I put my [signature] at the end of the document.
+spare|adj.|空闲的；多余的|I don't have any [spare] time because of work.
+strike|v.|罢工|The workers decided to [strike] in order to get better pay.
+survey|n.|调查；问卷|They collected the [survey] data and then began to analyze it.`,
+story:{en:`Kira's lemonade stand made a big [profit]! To [promote] it, she drew colorful posters. Counting the money was her [responsibility]. She wrote a [report] for Mom and put her [signature] at the bottom. Her [schedule] was so busy that she had no [spare] time. Kenneth was her "[servant]" for the day, but then he wanted to [strike]. "I want more lemonade!" he said. Kira did a [survey]: everyone wanted more lemonade!`,
+zh:`Kira 的柠檬水小摊赚了很多利润！为了宣传，她画了五颜六色的海报。数钱是她的责任。她给妈妈写了一份报告，并在最后签上了自己的名字。她的日程排得满满的，一点空闲时间都没有。Kenneth 当了一天她的“仆人”，可后来他想罢工。“我要更多柠檬水！”他说。Kira 做了一个调查：每个人都想要更多柠檬水！`}},
+
+{id:'u7a',unit:'Unit 7',title:'Military',page:42,words:`
+ally|n.|盟友；同盟国|Great Britain was an [ally] of France in World War II.
+argue|v.|争论；争辩|There are some people who [argue] that fighting is not the way to change things.
+armor|n.|盔甲|Knights wore heavy metal [armor] when they fought in battles.
+arrow|n.|箭|The [arrow] hit the target right in its center.
+attack|v.|进攻；攻击|The men were ready to [attack] the hiding terrorists.
+attention|n.|立正；注意|The soldiers stood at [attention] before they were given the signal to march.
+captain|n.|上尉；队长|Our old [captain] joined us at the war remembrance.
+defeat|v.|打败；战胜|The soldiers were excited to [defeat] their enemy.
+guard|n.|警卫；守卫|The [guard] stands outside the building.
+gun|n.|枪|The soldier has to carry a [gun] to protect herself.`,
+story:{en:`In a castle game, Kira is a brave [captain]. She wears shiny [armor] and carries a bow and [arrow]. Kenneth is her [ally]. A [guard] shouts, "Stand at [attention]!" Oh no — dragons [attack] the castle! The friends [argue] about what to do. "No [gun], no sword. Let's use cookies!" says Kira. Dragons love cookies, so the friends [defeat] them without a fight.`,
+zh:`在城堡游戏里，Kira 是一位勇敢的队长。她穿着闪亮的盔甲，带着弓和箭。Kenneth 是她的盟友。一个守卫大喊：“立正！”糟了——龙来攻击城堡了！两个小伙伴争论该怎么办。“不用枪，也不用剑。我们用饼干！”Kira 说。龙最爱吃饼干，所以他们没打一仗就打败了龙。`}},
+
+{id:'u7b',unit:'Unit 7',title:'Military',page:44,words:`
+helmet|n.|头盔|The [helmet] made his head sweat in the hot sun.
+jeep|n.|吉普车|The allies drove a [jeep] to the peace talks.
+military|adj.|军事的；军队的|Both of this boy's parents are wearing [military] uniforms.
+navy|n.|海军|My brother is in the [navy] and works on this aircraft carrier.
+peace|n.|和平|As soon as [peace] was declared, the soldiers were able to go home.
+radar|n.|雷达|The [radar] equipment on the ship could easily locate incoming aircraft.
+soldier|n.|士兵|This [soldier] is happy to serve his country.
+submarine|n.|潜水艇|The [submarine] stayed underwater for a week.
+tank|n.|坦克|A [tank] can easily move over almost any kind of surface.
+weapon|n.|武器|A long time ago, soldiers used these cannons as [weapons].`,
+story:{en:`Kenneth builds a toy [military] base on the floor. He has a [tank], a [jeep], and a yellow [submarine] for the [navy]. Every toy [soldier] wears a tiny [helmet]. Beep, beep! The [radar] sees something coming… It's Kira with ice cream! "No [weapon] at the table, please," she says. Kenneth smiles. "Okay. [Peace]!"`,
+zh:`Kenneth 在地板上搭了一个玩具军事基地。他有一辆坦克、一辆吉普车，还有一艘给海军用的黄色潜水艇。每个玩具士兵都戴着小小的头盔。嘀嘀！雷达发现有东西过来了……原来是 Kira 拿着冰淇淋！“饭桌上不许拿武器哦。”她说。Kenneth 笑了：“好吧，和平！”`}},
+
+{id:'u8a',unit:'Unit 8',title:'Military',page:48,words:`
+agreement|n.|协议；一致意见|The soldiers came to an [agreement] about how to handle the situation.
+army|n.|陆军；军队|These soldiers are members of the South Korean [army].
+aviation|n.|航空|My brother joined the Air Force because he loves anything to do with [aviation].
+battle|n.|战斗；战役|As the tanks approached the [battle], they fired their weapons.
+capital|n.|首都|The tanks rolled down the streets in a parade through the [capital].
+charity|n.|慈善机构|Everyone brought something they no longer wanted and donated it to [charity].
+crisis|n.|危机|The military was called in when the [crisis] escalated.
+gain|v.|获得；赢得|The protesters wanted to [gain] equal rights for everyone.
+government|n.|政府|The [government] controls who can enter the country.
+independent|adj.|独立的|These Panamanians are celebrating the day they became [independent] from Spain.`,
+story:{en:`Kenneth's teddy [army] and Kira's doll [government] have a [crisis]: who gets the big sofa? There is a pillow [battle]! Then they make an [agreement]: the sofa is the [capital] of both countries, and each country stays [independent]. They [gain] a new friend, the cat, and they give old toys to [charity]. Kenneth even starts an [aviation] club with paper planes.`,
+zh:`Kenneth 的泰迪熊军队和 Kira 的娃娃政府遇到了一场危机：大沙发归谁？一场枕头大战开始了！后来他们达成了协议：沙发是两个国家共同的首都，而且两个国家都保持独立。他们获得了一个新朋友——猫咪，还把旧玩具捐给了慈善机构。Kenneth 甚至用纸飞机办了一个航空俱乐部。`}},
+
+{id:'u8b',unit:'Unit 8',title:'Military',page:50,words:`
+leader|n.|领导者；领袖|The [leader] of New Zealand responded immediately to the crisis.
+marine|n.|海军陆战队员|This [marine] has to carry a tremendous amount of gear.
+nation|n.|国家；民族|These soldiers belong to the [nation] of Canada.
+national|adj.|国家的；全国的|Veterans Day is a [national] holiday in the US.
+official|adj.|官方的；正式的|This [official] postage stamp shows soldiers from the old Spanish army.
+president|n.|总统|George Washington was the first [president] of the US.
+public|adj.|公开的；公众的|The country's leader made a [public] announcement about the budget for defense.
+revolution|n.|革命|The town had to be rebuilt after the end of the [revolution].
+social|adj.|爱交际的；社会的|When people are [social], they enjoy doing activities with other people.
+society|n.|社会|People in the military are respected by our [society].`,
+story:{en:`Kira is the [president] of Sofa [Nation]. Kenneth is the [leader] of the teddy [marine] team. They make a [public] announcement: "Today is a [national] holiday — Cookie Day!" Then the cat starts a [revolution]: "Cookies for cats, too!" The [official] answer is "Yes!" Everyone in their little [society] is happy. It is a very [social] day, full of games and friends.`,
+zh:`Kira 是沙发国的总统。Kenneth 是泰迪熊海军陆战队的领袖。他们发布了一个公开通知：“今天是全国节日——饼干节！”接着猫咪发动了一场革命：“猫也要吃饼干！”官方的回答是：“可以！”他们这个小社会里的每个人都很开心。这是热热闹闹的一天，到处是游戏和朋友。`}},
+
+{id:'u9a',unit:'Unit 9',title:'Politics',page:54,words:`
+authority|n.|权力；权威|In a courtroom, the judge has [authority] over everyone else.
+blame|v.|责怪；归咎于|The mayor wants to [blame] the city council for making a mess of the local election.
+candidate|n.|候选人|The [candidate] shook hands with all of his supporters.
+citizen|n.|公民|My Aunt Essie is a proud [citizen] of Australia.
+council|n.|议会；理事会|Each member of the [council] had an equal vote.
+democracy|n.|民主|Elections are the most important way for people to practice [democracy].
+deny|v.|否认|The man tried to [deny] that he had anything to do with leaking the information.
+domestic|adj.|国内的|The candidate claimed that he will strengthen their [domestic] market.
+election|n.|选举|I voted in our local [election] to choose the new mayor.
+federal|adj.|联邦的|This building is where [federal] laws are proposed and voted on.`,
+story:{en:`Kira's class has an [election] for class leader, and Kira is a [candidate]! Every [citizen] of the class can vote. That is [democracy]. The class [council] counts the votes. A boy tries to [blame] Kira for a broken pencil, but she can [deny] it — she was reading a book. Kira wins! Now she has the [authority] to choose the class game. Her plan is [domestic]: it is only for her own class. Kenneth says she is the [federal] queen of the playground.`,
+zh:`Kira 的班级要选举班长，Kira 是候选人！班里的每个“公民”都可以投票。这就是民主。班级理事会负责数选票。一个男孩想把一支断掉的铅笔怪到 Kira 头上，但她可以否认——那时她正在看书。Kira 赢了！现在她有权力选择班级游戏。她的计划是“国内的”：只给自己班用。Kenneth 说她是操场的“联邦女王”。`}},
+
+{id:'u9b',unit:'Unit 9',title:'Politics',page:56,words:`
+govern|v.|统治；管理|People are happy to [govern] themselves.
+influence|n.|影响|The speaker had an [influence] on the audience's ideas.
+massive|adj.|巨大的；大量的|There was a [massive] number of people at the protest.
+parliament|n.|国会；议会|It was the first meeting of the [parliament] in the new year.
+policy|n.|政策|The new [policy] affected all of the staff.
+politician|n.|政治家；政客|Each [politician] spoke about how they would change the law.
+politics|n.|政治|My sister decided to enter [politics] and run for office.
+regulation|n.|规章；规定|I looked for a [regulation] about how the council makes rules.
+republic|n.|共和国|India is the largest [republic] in the world.
+royal|adj.|皇家的；王室的|Only a member of the [royal] family can wear this crown.`,
+story:{en:`A [royal] cat lives in Kira's house. He wants to [govern] the whole house. But the house is a [republic], and the [parliament] — Mom and Dad — makes the rules. Each [politician] at the table talks about [politics]. The new [policy] is "No cats on the table." But the cat finds an old [regulation]: "Royal cats may sit anywhere!" He has a [massive] [influence] on everyone… so he sits right on the table.`,
+zh:`Kira 家住着一只“皇家”猫咪。它想统治整个家。可是这个家是一个共和国，规则由国会——也就是爸爸妈妈——来定。饭桌旁的每位“政治家”都在谈政治。新政策是“猫不准上桌”。可是猫咪找到一条旧规定：“皇家猫咪可以坐在任何地方！”它对大家的影响太大了……所以它就坐在了桌子上。`}},
+
+{id:'u10a',unit:'Unit 10',title:'Crime & Punishment',page:60,words:`
+clue|n.|线索|The police thought the footprints on the floor might have been a [clue].
+crime|n.|罪行；犯罪|The robber committed a terrible [crime].
+criminal|n.|罪犯|The [criminal] was photographed by the police.
+danger|n.|危险|Policemen face many [dangers] at work.
+death|n.|死亡|After [death], a body is often covered up with a sheet.
+evidence|n.|证据|They sealed the [evidence] in a plastic bag.
+guilty|adj.|有罪的；内疚的|The judge said the man was [guilty] of stealing.
+illegal|adj.|违法的|It is [illegal] to steal someone's phone.
+jail|n.|看守所；监狱|The [jail] is dark and scary.
+justice|n.|正义；公正|They felt that [justice] had been done.`,
+story:{en:`Detective Kira finds a [clue]: cookie crumbs! There has been a [crime] — the cookie jar is empty! She puts the [evidence] in a little bag. Is it [illegal] to eat all the cookies? In this house, yes! "[Danger]! Danger!" shouts Kenneth. Kira finds the [criminal]: the dog, with crumbs on his nose. He is [guilty]. His [jail] is his bed for ten minutes. [Justice]! The poor cookies met their [death] in the dog's tummy.`,
+zh:`小侦探 Kira 发现了一条线索：饼干屑！这里发生了一桩“罪案”——饼干罐空了！她把证据装进一个小袋子。把饼干全吃光违法吗？在这个家里，违法！“危险！危险！”Kenneth 大喊。Kira 找到了“罪犯”：鼻子上沾着饼干屑的小狗。它有罪。它的“监狱”就是它的小床，关十分钟。正义得到了伸张！可怜的饼干们已经在小狗的肚子里“死掉”了。`}},
+
+{id:'u10b',unit:'Unit 10',title:'Crime & Punishment',page:62,words:`
+law|n.|法律|Jane broke the [law] by driving too fast.
+legal|adj.|合法的；法律的|My dad is a lawyer so people always ask for [legal] advice.
+police|n.|警察|The [police] wear uniforms and often carry guns.
+prison|n.|监狱|The [prison] has high walls and bars on the windows.
+prisoner|n.|囚犯|The [prisoner] was locked away for ten years.
+punish|v.|惩罚|To [punish] the man, the judge made him pay $500.
+punishment|n.|惩罚；处罚|His [punishment] for stealing was one year in prison.
+rule|n.|规则|The [rule] says that people cannot cross this line.
+thief|n.|小偷|The [thief] stole a necklace from the shop.
+trick|n.|诡计；花招|The woman fell for the criminal's [trick] and gave him her money.`,
+story:{en:`In Toy Town, every toy must follow the [law]. The [police] officer, a teddy bear, checks every [rule]. One night, a sneaky [thief] uses a [trick]: he pretends to be a toy car. But the bear catches him! Is it [legal] to take candy from the shop? No! To [punish] him, the judge sends him to [prison] for one day. The [prisoner] must clean the whole shop. His [punishment] is over when the shop shines.`,
+zh:`在玩具小镇，每个玩具都必须遵守法律。警察是一只泰迪熊，它检查每一条规则。一天晚上，一个狡猾的小偷耍了个花招：他假装自己是一辆玩具车。可是泰迪熊抓住了他！从商店拿糖果合法吗？不合法！为了惩罚他，法官把他送进监狱关一天。这个囚犯必须把整个商店打扫干净。商店擦得亮闪闪的时候，他的惩罚就结束了。`}},
+
+{id:'u11a',unit:'Unit 11',title:'Crime & Punishment',page:68,words:`
+innocent|adj.|无辜的；清白的|Mike says he is completely [innocent].
+penalty|n.|处罚；罚款|The [penalty] for parking in an illegal place is a $200 fine.
+potential|adj.|潜在的；可能的|Because of heavy snow, the police were worried about a [potential] accident.
+pretend|v.|假装|Katy likes to [pretend] she is a police officer.
+risk|n.|风险；危险|The police were well aware of the [risks] involved.
+shock|n.|震惊；惊吓|The car accident caused a terrible [shock] for the driver.
+suspect|v.|怀疑（某人）|She began to [suspect] him of lying.
+suspicion|n.|疑心；猜疑|Her [suspicion] was that the letter was a trick.
+trial|n.|审判|At the end of the [trial], John was found to be innocent.
+witness|n.|目击者；证人|A [witness] told the police that the robber was a tall man with black hair.`,
+story:{en:`Someone painted the cat blue! Kira and Kenneth both [pretend] they know nothing. "I'm [innocent]!" says Kenneth. Mom begins to [suspect] Kira, because her hands are blue. There is a [trial] in the kitchen. The [witness] is the goldfish, and its [suspicion] is… Kenneth! What a [shock] — they both did it! Their [penalty]: wash the cat. But there is a [potential] [risk]: the cat hates water!`,
+zh:`有人把猫咪涂成了蓝色！Kira 和 Kenneth 都假装什么都不知道。“我是无辜的！”Kenneth 说。妈妈开始怀疑 Kira，因为她的手是蓝色的。厨房里开始了一场“审判”。目击证人是金鱼，它怀疑的是……Kenneth！真让人震惊——原来是他们俩一起干的！对他们的处罚是：给猫咪洗澡。可是有一个潜在的危险：猫咪最讨厌水了！`}},
+
+{id:'u12a',unit:'Unit 12',title:'Math',page:74,words:`
+fraction|n.|分数|One half is an example of a [fraction].
+graph|n.|统计图；曲线图|These [graphs] tell us everything about the company's sales.
+less|adv.|更少；较少|She has [less] water than he does.
+minus|prep.|减（号）|Seven [minus] one equals six.
+multiply|v.|做乘法；乘|If you [multiply] two by two, you get four.
+ordinal|n.|序数|First, second, third are all [ordinal] numbers.
+percent|n.|百分之……|Nuclear power provides 14 [percent] of the world's energy.
+plus|prep.|加（号）|One [plus] one equals two.
+quarter|n.|四分之一|Somebody ate one [quarter] of the burger.
+subtract|v.|做减法；减去|If you [subtract] three from seven, you have four.`,
+story:{en:`Kira cuts a pizza into four parts. Each part is a [quarter]. One quarter is a [fraction]! Kenneth eats one: four [minus] one equals three. Dad brings another pizza: three [plus] four equals seven. If you [multiply] seven by zero, you get zero… "No!" says Kenneth. "I'm first!" — "first" is an [ordinal] number. Kira draws a [graph] of who ate the most. Kenneth ate 50 [percent]! "Let's [subtract] one slice from Kenneth," says Kira. "He gets [less] next time."`,
+zh:`Kira 把一个披萨切成四块，每一块是四分之一。四分之一是一个分数！Kenneth 吃了一块：四减一等于三。爸爸又拿来一个披萨：三加四等于七。如果用七乘以零，就得到零……“不要！”Kenneth 说。“我第一个吃！”——“第一”是一个序数。Kira 画了一张统计图，看谁吃得最多。Kenneth 吃了百分之五十！“我们从 Kenneth 那里减掉一块吧，”Kira 说，“下次他少吃一点。”`}},
+
+{id:'u13a',unit:'Unit 13',title:'Education',page:80,words:`
+intelligence|n.|智力；智慧|The young man was well known for his very high [intelligence].
+knowledge|n.|知识|Her [knowledge] of history was very impressive.
+major|n.|（大学）专业|My [major] is computer programming.
+mark|n.|分数；成绩|Mike got a great [mark] on the test he took.
+master|v.|精通；掌握|Karen is trying to [master] the piano.
+mentor|n.|导师|Dr. Jones is Alice's [mentor].
+section|n.|部分；章节|This [section] of the book is about politics.
+solve|v.|解决；解答|Sarah is very clever and can [solve] problems quickly.
+standard|n.|水平；标准|She speaks French to a very high [standard].
+tuition|n.|学费|This year, the students' [tuition] has increased by $1,000.`,
+story:{en:`Kira's [mentor] is Grandpa. He has great [knowledge] of the stars. "You can [master] anything if you practice," he says. Kira reads one [section] of a science book every day. Now she can [solve] hard puzzles, and her [intelligence] grows and grows. She got a great [mark] on her test! Grandpa says, "In college, your [major] can be space science. But first, let's save money for [tuition]!" Kira smiles. Her [standard] is very high.`,
+zh:`Kira 的导师是爷爷。他对星星有很多知识。“只要练习，你什么都能掌握。”他说。Kira 每天读一章科学书。现在她能解出很难的谜题，她的智慧越来越多。她的考试得了很好的分数！爷爷说：“上大学时，你的专业可以是太空科学。不过首先，我们得先攒学费！”Kira 笑了。她给自己定的标准很高。`}},
+
+{id:'u15a',unit:'Unit 15',title:'Emotions',page:90,words:`
+annoy|v.|使恼怒；惹烦|The website was starting to [annoy] her.
+belief|n.|信念；信仰|Jane has a strong [belief] in God.
+belong|v.|属于|The boys [belong] to a soccer team.
+charm|n.|魅力|Molly thinks Tony has a great deal of [charm].
+cheat|v.|欺骗；作弊|Kate found out that Nick had begun to [cheat] on her.
+depressed|adj.|沮丧的；消沉的|Paul is feeling [depressed].
+disappoint|v.|使失望|The soccer team [disappoints] their fans by losing 5-0.
+embarrassed|adj.|难为情的；尴尬的|Dan was so [embarrassed] when he fell off his chair.
+intelligent|adj.|聪明的|This young chess player is extremely [intelligent].
+jealous|adj.|嫉妒的|Emma is so [jealous] of her younger brother now.`,
+story:{en:`Kira has lots of feelings in one day. In the morning, a buzzing fly starts to [annoy] her. At lunch, she feels [embarrassed] when she drops her noodles. Her friend Molly is [jealous] of Kira's new pencil. A boy tries to [cheat] in a game, and Kira feels [depressed] for a minute. But her friends never [disappoint] her — they [belong] to the same club. Her teacher says Kira is [intelligent] and full of [charm]. Kira has a strong [belief]: tomorrow will be great!`,
+zh:`Kira 一天里有好多种心情。早上，一只嗡嗡叫的苍蝇开始惹她烦。午饭时，她把面条掉在地上，觉得很难为情。她的朋友 Molly 嫉妒 Kira 的新铅笔。一个男孩在游戏里作弊，Kira 难过了一会儿。可是她的朋友们从不让她失望——他们都属于同一个俱乐部。老师说 Kira 很聪明，而且很有魅力。Kira 有一个坚定的信念：明天会很棒！`}},
+
+{id:'u16a',unit:'Unit 16',title:'Emotions',page:96,words:`
+anger|n.|愤怒；生气|Tim showed his [anger] by hitting his laptop.
+anxiety|n.|焦虑|Kate's [anxiety] about her job was stopping her from sleeping.
+anxious|adj.|焦虑的；不安的|Crowded places make Laura feel very [anxious].
+appeal|v.|有吸引力；吸引|The donut [appeals] to her more than the apple does.
+appreciate|v.|感激；欣赏|John really [appreciates] Helen's gift.
+aware|adj.|意识到的；察觉到的|Jenny was [aware] of a tall dark figure watching her.
+awkward|adj.|别扭的；令人尴尬的|Jim and Paula felt very [awkward] on their first date.
+comfort|n.|舒适；安慰|Lying back, Ted felt total [comfort].
+command|v.|命令|The teacher [commands] his students to stop chatting.
+concern|n.|担心；关心|Ella showed a great deal of [concern] for her friend.`,
+story:{en:`Kenneth's block tower falls down. He is full of [anger]! Kira is [aware] of his feelings, so she gives him [comfort] with a big hug. "I [appreciate] it," he says. Then he feels [anxiety]: will the new tower fall too? "Don't be [anxious]," says Kira. They build a new one, but it looks [awkward] — it leans like a banana! Kira shows [concern]. Then Dad gives a [command]: "Snack time!" The cookies [appeal] to everyone.`,
+zh:`Kenneth 的积木塔倒了。他非常生气！Kira 察觉到了他的心情，就给了他一个大大的拥抱来安慰他。“谢谢你。”他说。接着他又开始焦虑：新塔也会倒吗？“别担心。”Kira 说。他们搭了一座新塔，可是它看起来很别扭——歪得像一根香蕉！Kira 有点担心。这时爸爸下了一道命令：“吃点心啦！”饼干对每个人都很有吸引力。`}},
+];
+window.LESSONS.forEach(L=>{L.words=L.words.trim().split('\n').map(l=>{const[w,pos,zh,s]=l.split('|');return{w,pos,zh,s}})});
+
+</script>
+<script>// 星星商店：扭蛋贴纸、小装扮、奖励券（家长兑现）。两个孩子的 App 共用。
+// 用法：SHOP.init({key, getStars, setStars, mascot:'css selector', who:'Kira'})
+(function(){
+const STK=[['🐶','小狗'],['🐱','小猫'],['🐰','小兔'],['🐼','熊猫'],['🦊','狐狸'],['🐸','青蛙'],['🐧','企鹅'],['🐨','考拉'],['🐯','老虎'],['🦁','狮子'],['🐷','小猪'],['🐵','猴子'],
+ ['🐳','鲸鱼'],['🐙','章鱼'],['🦋','蝴蝶'],['🐞','瓢虫'],['🍓','草莓'],['🍉','西瓜'],['🍩','甜甜圈'],['🍦','冰淇淋'],['🧁','小蛋糕'],['🍭','棒棒糖'],['🚀','火箭'],['🚂','小火车'],
+ ['⚽','足球'],['🎸','吉他'],['🌈','彩虹'],['⛄','雪人'],['🌻','向日葵'],['🍄','蘑菇'],['🦄','独角兽','rare'],['🐉','小龙','rare'],['🦖','恐龙','rare'],['👑','皇冠','rare'],['💎','钻石','rare'],['🏆','奖杯','rare']];
+const HATS=[['🎀','蝴蝶结',30],['🧢','棒球帽',40],['🌸','小花',30],['🎩','魔术帽',80],['⭐','星星发卡',60],['👑','皇冠',120]];
+const DEF_COUPONS=[['看动画片 15 分钟',60],['吃一个小零食',50],['晚睡 15 分钟',80],['选今天的晚饭菜',100],['买一本新书',200],['周末去公园玩',300]];
+const GACHA=20;
+let C,T;
+const load=()=>{try{T=JSON.parse(localStorage.getItem(C.key))}catch(e){}T=T||{};T.stk=T.stk||{};T.hats=T.hats||[];T.hat=T.hat||'';T.cps=T.cps||DEF_COUPONS.map(([n,p])=>({n,p}));T.mine=T.mine||[]};
+const save=()=>{try{localStorage.setItem(C.key,JSON.stringify(T))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=`.shop-ov{position:fixed;inset:0;z-index:999;background:rgba(40,30,80,.45);display:flex;align-items:center;justify-content:center;padding:12px;font-family:inherit}
+.shop-box{background:#fff;border-radius:24px;width:min(760px,100%);max-height:94vh;overflow:auto;padding:18px 18px 22px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.shop-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.shop-top h2{flex:1;margin:0;font-size:24px}
+.shop-st{background:#fff6cc;border-radius:999px;padding:6px 14px;font-weight:900;font-size:20px}
+.shop-x{border:0;background:#eee;border-radius:999px;font-size:20px;width:44px;height:44px;cursor:pointer}
+.shop-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.shop-tabs button{border:3px solid #e5e0f5;background:#faf8ff;border-radius:14px;padding:10px 4px;font-size:16px;font-weight:800;cursor:pointer;color:#333}
+.shop-tabs .on{background:#7c5cff;border-color:#7c5cff;color:#fff}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.shop-it{border:3px solid #eee;border-radius:16px;padding:10px 4px;text-align:center;background:#fff;font-size:14px;font-weight:700;color:#555}
+.shop-it b{display:block;font-size:42px;line-height:1.2}.shop-it.no b{filter:grayscale(1) opacity(.25)}.shop-it.rare{border-color:#ffc83d;background:#fffbe8}
+.shop-btn{border:0;border-radius:14px;background:#ff8a3d;color:#fff;font-weight:900;font-size:18px;padding:12px 20px;cursor:pointer;box-shadow:0 4px 0 #d9652a}
+.shop-btn:disabled{background:#ccc;box-shadow:0 4px 0 #aaa}.shop-btn.sm{font-size:15px;padding:8px 12px}.shop-btn.gr{background:#2ec27e;box-shadow:0 4px 0 #1e9a60}.shop-btn.gy{background:#eee;color:#555;box-shadow:0 4px 0 #ccc}
+.shop-c{text-align:center}.shop-row{display:flex;align-items:center;gap:10px;border:3px solid #f0ecfb;border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:18px;font-weight:700}
+.shop-row span{flex:1}.shop-note{color:#777;font-size:14px;text-align:center;margin:10px 0}
+.shop-cap{font-size:96px;display:inline-block;margin:10px 0}.shop-shake{animation:shopShake .5s 3}.shop-pop{animation:shopPop .6s}
+@keyframes shopShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes shopPop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.shop-in{font-size:18px;padding:8px;border:2px solid #ddd;border-radius:10px;width:100%;box-sizing:border-box}
+.shop-hatw{position:relative;display:inline-block;flex:none;line-height:0}.shop-hatw:has(.shop-hat){margin-top:calc(var(--hs,32px)*.45)}.shop-hat{position:absolute;left:50%;top:-6%;transform:translate(-50%,-55%);font-size:var(--hs,32px);line-height:1;pointer-events:none}
+.shop-open{cursor:pointer;border:0;font-family:inherit}`;
+function stars(){return C.getStars()}
+function spend(n){if(stars()<n)return false;C.setStars(stars()-n);return true}
+function hatOn(){document.querySelectorAll(C.mascot).forEach(m=>{let w=m.parentElement;if(!w.classList.contains('shop-hatw')){w=document.createElement('span');w.className='shop-hatw';m.replaceWith(w);w.appendChild(m)}
+  let h=w.querySelector('.shop-hat');if(!T.hat){h&&h.remove();return}if(!h){h=document.createElement('span');h.className='shop-hat';w.appendChild(h)}
+  if(h.textContent!==T.hat)h.textContent=T.hat;w.style.setProperty('--hs',Math.max(22,m.getBoundingClientRect().width*.42)+'px')})}
+let ov,tab='gacha';
+function open(t){tab=t||tab;ov=document.createElement('div');ov.className='shop-ov';ov.onclick=e=>{if(e.target===ov)close()};document.body.appendChild(ov);render()}
+function close(){ov&&ov.remove();ov=null;C.refresh&&C.refresh();hatOn()}
+function render(body){if(!ov)return;
+  ov.innerHTML=`<div class="shop-box"><div class="shop-top"><h2>🎁 星星商店</h2><span class="shop-st">⭐ ${stars()}</span><button class="shop-x" id="shx" aria-label="关闭">✕</button></div>
+  <div class="shop-tabs">${[['gacha','🥚 扭蛋'],['book','📒 贴纸册'],['hat','🎀 装扮'],['cp','🎟️ 奖励券']].map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div><div id="shb"></div></div>`;
+  ov.querySelector('#shx').onclick=close;ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  const el=ov.querySelector('#shb');(body||VIEWS[tab])(el)}
+const have=()=>STK.filter(s=>T.stk[s[0]]).length;
+const VIEWS={
+ gacha(el){const left=STK.filter(s=>!T.stk[s[0]]);
+  el.innerHTML=`<div class="shop-c"><div class="shop-cap" id="cap">🥚</div><p style="font-size:18px;font-weight:800">${GACHA} 颗星星扭一次，扭出一张新贴纸！</p>
+   <p class="shop-note">已经收集 ${have()} / ${STK.length} 张，金色的是稀有贴纸</p>
+   ${left.length?`<button class="shop-btn" id="go" ${stars()<GACHA?'disabled':''}>扭一个（⭐${GACHA}）</button>${stars()<GACHA?`<p class="shop-note">还差 ${GACHA-stars()} 颗星星，去学习赚星星吧！</p>`:''}`:'<p style="font-size:20px">🎉 全部贴纸都收集齐了，太厉害了！</p>'}</div>`;
+  const go=el.querySelector('#go');if(go)go.onclick=()=>{if(!spend(GACHA))return;go.disabled=true;
+   const rare=left.filter(s=>s[2]),norm=left.filter(s=>!s[2]);const pool=(rare.length&&(Math.random()<.15||!norm.length))?rare:norm;const s=pool[Math.random()*pool.length|0];
+   T.stk[s[0]]=Date.now();save();const cap=el.querySelector('#cap');cap.classList.add('shop-shake');
+   setTimeout(()=>{render(e=>{e.innerHTML=`<div class="shop-c"><div class="shop-cap shop-pop">${s[0]}</div><p style="font-size:24px;font-weight:900">${s[2]?'✨ 稀有贴纸！':'新贴纸！'}${esc(s[1])}</p>
+     <p class="shop-note">已经收集 ${have()} / ${STK.length} 张</p><button class="shop-btn" id="again">再扭一个</button> <button class="shop-btn gy" id="tobook">看贴纸册</button></div>`;
+     e.querySelector('#again').onclick=()=>{tab='gacha';render()};e.querySelector('#tobook').onclick=()=>{tab='book';render()}})},1500)}},
+ book(el){el.innerHTML=`<p class="shop-note">收集了 ${have()} / ${STK.length} 张</p><div class="shop-grid">${STK.map(s=>`<div class="shop-it ${T.stk[s[0]]?'':'no'} ${s[2]?'rare':''}"><b>${s[0]}</b>${T.stk[s[0]]?esc(s[1]):'？'}</div>`).join('')}</div>`},
+ hat(el){el.innerHTML=`<p class="shop-note">买了以后，可以给${esc(C.pet||'小伙伴')}戴上！</p><div class="shop-grid">${HATS.map(([e,n,p])=>{const own=T.hats.includes(e),on=T.hat===e;
+   return `<div class="shop-it"><b>${e}</b>${esc(n)}<div style="margin-top:6px">${own?`<button class="shop-btn sm ${on?'gy':'gr'}" data-w="${e}">${on?'摘下':'戴上'}</button>`:`<button class="shop-btn sm" data-b="${e}" ${stars()<p?'disabled':''}>⭐${p}</button>`}</div></div>`}).join('')}</div>`;
+  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const h=HATS.find(x=>x[0]===b.dataset.b);if(!spend(h[2]))return;T.hats.push(h[0]);T.hat=h[0];save();hatOn();render()});
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{T.hat=T.hat===b.dataset.w?'':b.dataset.w;save();hatOn();render()})},
+ cp(el){const mine=T.mine.filter(m=>!m.used);
+  el.innerHTML=`${mine.length?`<h3 style="margin:4px 0 8px">我的奖励券</h3>${mine.map((m,i)=>`<div class="shop-row" style="background:#fffbe8">🎟️<span>${esc(m.n)}</span><button class="shop-btn sm gr" data-u="${T.mine.indexOf(m)}">爸爸妈妈确认</button></div>`).join('')}<p class="shop-note">拿给爸爸妈妈看，兑现以后由爸爸妈妈点「确认」</p>`:''}
+   <h3 style="margin:10px 0 8px">用星星换奖励</h3>${T.cps.map((c,i)=>`<div class="shop-row"><span>${esc(c.n)}</span><button class="shop-btn sm" data-c="${i}" ${stars()<c.p?'disabled':''}>⭐${c.p}</button></div>`).join('')}
+   <p class="shop-c" style="margin-top:14px"><button class="shop-btn gy sm" id="par">👨‍👩‍👧 家长设置</button></p>`;
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=T.cps[b.dataset.c];render(e=>{e.innerHTML=`<div class="shop-c"><p style="font-size:22px;font-weight:800">用 ⭐${c.p} 换「${esc(c.n)}」吗？</p><button class="shop-btn" id="y">换！</button> <button class="shop-btn gy" id="n">再想想</button></div>`;
+   e.querySelector('#n').onclick=()=>render();e.querySelector('#y').onclick=()=>{if(!spend(c.p))return;T.mine.push({n:c.n,t:Date.now()});save();render(e2=>{e2.innerHTML=`<div class="shop-c"><div class="shop-cap shop-pop">🎟️</div><p style="font-size:22px;font-weight:900">换到了「${esc(c.n)}」！</p><p class="shop-note">快拿给爸爸妈妈看吧</p><button class="shop-btn" id="ok">好的</button></div>`;e2.querySelector('#ok').onclick=()=>render()})}})});
+  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>gate(()=>{T.mine[b.dataset.u].used=Date.now();save();render()}));
+  el.querySelector('#par').onclick=()=>gate(parent)}};
+function gate(ok){const a=12+Math.random()*80|0,b=12+Math.random()*80|0;
+  render(e=>{e.innerHTML=`<div class="shop-c"><p style="font-size:18px;font-weight:800">这一步请爸爸妈妈来做</p><p style="font-size:30px;font-weight:900">${a} × ${b} = ?</p>
+   <input class="shop-in" id="ga" inputmode="numeric" style="max-width:200px;text-align:center"><p><button class="shop-btn" id="gok">确定</button> <button class="shop-btn gy" id="gno">取消</button></p><p class="shop-note" id="gm"></p></div>`;
+   e.querySelector('#gno').onclick=()=>render();e.querySelector('#gok').onclick=()=>{if(+e.querySelector('#ga').value===a*b)ok();else e.querySelector('#gm').textContent='不对哦，再算一算'}})}
+function parent(){render(e=>{e.innerHTML=`<h3 style="margin:4px 0">家长设置：奖励券</h3><p class="shop-note">可以改名字和需要的星星数，也可以加新的</p>
+  ${T.cps.map((c,i)=>`<div class="shop-row"><input class="shop-in" data-n="${i}" value="${esc(c.n)}"><input class="shop-in" data-p="${i}" value="${c.p}" inputmode="numeric" style="width:90px"><button class="shop-btn sm gy" data-d="${i}">删</button></div>`).join('')}
+  <p class="shop-c"><button class="shop-btn sm gy" id="add">＋ 加一个</button></p>
+  <h3 style="margin:14px 0 4px">奖励星星</h3><p class="shop-c">${[5,10,20,50].map(n=>`<button class="shop-btn sm gr" data-g="${n}">+${n}⭐</button>`).join(' ')}</p><p class="shop-note" id="gm">现在有 ⭐${stars()}</p>
+  ${T.mine.some(m=>m.used)?`<h3 style="margin:14px 0 4px">已经兑现的奖励券</h3>${T.mine.filter(m=>m.used).slice(-8).reverse().map(m=>`<div class="shop-note" style="text-align:left">✅ ${esc(m.n)}　${new Date(m.used).toLocaleDateString()}</div>`).join('')}`:''}
+  <p class="shop-c" style="margin-top:14px"><button class="shop-btn" id="sv">保存</button></p>`;
+  const rd=()=>{e.querySelectorAll('[data-n]').forEach(x=>{T.cps[x.dataset.n].n=x.value.trim()||'奖励'});e.querySelectorAll('[data-p]').forEach(x=>{T.cps[x.dataset.p].p=Math.max(1,parseInt(x.value)||1)})};
+  e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{rd();T.cps.splice(+b.dataset.d,1);save();parent()});
+  e.querySelector('#add').onclick=()=>{rd();T.cps.push({n:'新的奖励',p:100});save();parent()};
+  e.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{C.setStars(stars()+ +b.dataset.g);e.querySelector('#gm').textContent=`现在有 ⭐${stars()}`;ov.querySelector('.shop-st').textContent=`⭐ ${stars()}`});
+  e.querySelector('#sv').onclick=()=>{rd();save();tab='cp';render()}})}
+window.SHOP={init(cfg){C=cfg;load();const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  new MutationObserver(()=>hatOn()).observe(document.body,{childList:true,subtree:true});hatOn()},open,close};
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const KEY='kira.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.done)S={stars:0,done:{},stats:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.({snapshot:()=>S,ready:true});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const autotest=location.hash.includes('autotest');
+const TOUCH=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
+let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}
+ try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+addEventListener('pointerdown',unlock,{capture:true});addEventListener('touchend',unlock,{capture:true});
+
+/* ---------- sound ---------- */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));voice=vs.find(v=>/Samantha|Ava|Allison|Google US/i.test(v.name))||vs[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,rate=.85){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+let AC;
+function tone(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const n=ok?[660,880]:[300,200];n.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type=ok?'triangle':'sawtooth';g.gain.setValueAtTime(.12,AC.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.1+.18);o.connect(g).connect(AC.destination);o.start(AC.currentTime+i*.1);o.stop(AC.currentTime+i*.1+.2)})}catch(e){}}
+
+/* ---------- helpers ---------- */
+const STEPS=[
+ {k:'learn',name:'认识单词',icon:'📖',d:'看单词，想意思，翻卡片'},
+ {k:'e2z',name:'看英文选中文',icon:'🔤',d:'四选一'},
+ {k:'z2e',name:'看中文选英文',icon:'🀄',d:'四选一'},
+ {k:'ear',name:'听音选单词',icon:'🎧',d:'只听发音'},
+ {k:'sent',name:'句子填空',icon:'✏️',d:'课本例句，选出单词'},
+ {k:'spell',name:'拼写挑战',icon:'⌨️',d:'听发音，打出单词'},
+ {k:'story',name:'读小故事',icon:'📚',d:'用这课单词编的故事'},
+ {k:'game',name:'气球大作战',icon:'🎈',d:'趣味游戏：戳破正确的气球！'},
+];
+const stat=w=>S.stats[w]||(S.stats[w]={r:0,w:0});
+const mark=(w,ok)=>{const s=stat(w);ok?s.r++:s.w++;save()};
+const mastered=w=>{const s=S.stats[w];return s&&s.r>=2&&s.r>s.w};
+const lessonDone=L=>STEPS.filter(s=>S.done[L.id]?.[s.k]).length;
+const hl=(s,cls='em')=>esc(s).replace(/\[([^\]]+)\]/g,`<${cls}>$1</${cls}>`);
+const posZh=w=>`<span class="pos">${esc(w.pos)}</span> `;
+const mascot=`<svg class="mascot" viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#ffb3d1"/><path d="M14 22 L18 4 L28 16Z M50 22 L46 4 L36 16Z" fill="#ff7eb6"/><circle cx="24" cy="34" r="4" fill="#3b2453"/><circle cx="40" cy="34" r="4" fill="#3b2453"/><circle cx="25" cy="33" r="1.3" fill="#fff"/><circle cx="41" cy="33" r="1.3" fill="#fff"/><ellipse cx="32" cy="42" rx="3" ry="2" fill="#be185d"/><circle cx="18" cy="42" r="3.5" fill="#ff7eb6" opacity=".6"/><circle cx="46" cy="42" r="3.5" fill="#ff7eb6" opacity=".6"/><path d="M8 14 l3 -6 l3 6 l-3 -2z" fill="#facc15"/></svg>`;
+
+function header(title,sub,back){
+ return `<header>${back?`<button class="back" id="bk">← 返回</button>`:mascot}<h1>${title}${sub?`<small>${sub}</small>`:''}</h1>${back?'':'<button class="pill shop-open" id="shopb" aria-label="星星商店">🎁 商店</button>'}<span class="pill">⭐ ${S.stars}</span></header>`;
+}
+
+/* ---------- home ---------- */
+function home(){
+ cleanup();
+ const wrongs=Object.keys(S.stats).filter(w=>S.stats[w].w>0&&!mastered(w));
+ app.innerHTML=header('Kira 的英语乐园','每一关都要把单词全部答对才能过关哦！')+
+ `${wrongs.length?`<button class="step big" id="rev" style="margin-bottom:14px;width:100%"><b>🔁 错词复习（${wrongs.length} 个）</b><span>把以前错过的单词再练一遍，全部答对才算过关</span></button>`:''}
+ <div class="grid">${LESSONS.map((L,i)=>{const d=lessonDone(L),m=L.words.filter(w=>mastered(w.w)).length;
+ return `<button class="unit" data-i="${i}"><span class="u">${L.unit} · p.${L.page}</span>${d===STEPS.length?' 🏆':''}<h3>${esc(L.title)}</h3><div class="ws">${L.words.map(w=>esc(w.w)).join(' · ')}</div><div class="bar"><i style="width:${d/STEPS.length*100}%"></i></div><div class="meta"><span>完成 ${d}/${STEPS.length} 关</span><span>已掌握 ${m}/${L.words.length}</span></div></button>`}).join('')}</div>`;
+ app.querySelectorAll('.unit').forEach(b=>b.onclick=()=>lesson(LESSONS[b.dataset.i]));
+ if($('#rev'))$('#rev').onclick=()=>{const all=LESSONS.flatMap(L=>L.words);const ws=all.filter(w=>wrongs.includes(w.w));
+  const R={id:'review',unit:'复习',title:'错词复习',words:ws,pool:all};
+  runLoop(R,'e2z',()=>home(),ws.length>12?12:0)};
+}
+
+/* ---------- lesson ---------- */
+function lesson(L){
+ cleanup();
+ app.innerHTML=header(`${L.unit} ${esc(L.title)}`,`课本第 ${L.page} 页 · ${L.words.length} 个单词`,true)+
+ `<div class="chips">${L.words.map(w=>`<span class="chip ${mastered(w.w)?'ok':S.stats[w.w]?.w?'bad':''}">${esc(w.w)} ${esc(w.zh.split('；')[0])}</span>`).join('')}</div>
+ <div class="steps">${STEPS.map((s,i)=>`<button class="step${s.k==='game'?' big':''}" data-k="${s.k}"><span class="n">${S.done[L.id]?.[s.k]?'✅':s.icon}</span><b>${i+1}. ${s.name}</b><span>${s.d}</span></button>`).join('')}</div>
+ <p style="color:var(--mute);font-size:14px;text-align:center;margin-top:16px">建议按顺序玩。答错的单词会在后面再出现，直到全部答对。</p>`;
+ $('#bk').onclick=home;
+ app.querySelectorAll('.step').forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+  if(k==='story')story(L);else if(k==='game')balloon(L);else runLoop(L,k,()=>lesson(L))});
+}
+
+/* ---------- mastery loop: wrong words come back until all are right ---------- */
+function runLoop(L,mode,exit,limit){
+ cleanup();
+ let words=shuffle(L.words);if(limit)words=words.slice(0,limit);
+ const total=words.length,queue=words.slice(),wrongEver=new Set(),passed=new Set();
+ const retried=new Set();let qn=0;
+ const step=STEPS.find(s=>s.k===mode);
+ function next(){
+  if(!queue.length)return finish();
+  const w=queue.shift();qn++;
+  app.innerHTML=header(`${step.icon} ${step.name}`,`${L.unit} ${esc(L.title)}`,true)+
+  `<div class="panel"><div class="top"><span class="t">过关 ${passed.size}/${total}</span>${retried.has(w.w)?'<span class="retry">🔁 错题再来一次</span>':''}<span style="color:var(--mute);font-size:14px">还剩 ${queue.length+1} 题</span></div>
+  <div class="bar" style="margin:0 0 14px"><i style="width:${passed.size/total*100}%"></i></div><div id="q"></div></div>`;
+  $('#bk').onclick=exit;
+  const done=ok=>{
+   mark(w.w,ok);
+   if(ok){passed.add(w.w);if(!wrongEver.has(w.w))S.stars++;save()}
+   else{wrongEver.add(w.w);retried.add(w.w);
+    // put it back: a few questions later (or at the end if few remain)
+    const pos=Math.min(queue.length,2+(Math.random()*2|0));queue.splice(pos,0,w)}
+  };
+  QUESTION[mode](w,L,$('#q'),done,next);
+ }
+ function finish(){
+  const first=total-wrongEver.size;
+  if(L.id!=='review'){(S.done[L.id]=S.done[L.id]||{})[mode]=true}
+  S.stars+=3;save();
+  app.innerHTML=header(`${step.icon} ${step.name}`,`${L.unit} ${esc(L.title)}`,true)+
+  `<div class="panel sum"><div class="stars">🎉</div><h2>全部 ${total} 个单词都过关了！</h2>
+  <p>一次就答对：<b>${first}</b> 个　·　获得 ⭐ ${first+3}</p>
+  ${wrongEver.size?`<p>这些词错过，已经重练到答对了：</p><div class="chips" style="justify-content:center">${[...wrongEver].map(x=>`<span class="chip bad">${esc(x)}</span>`).join('')}</div>`:'<p>🌟 一个都没错，太厉害了！</p>'}
+  <div class="row" style="margin-top:16px"><button class="btn gray" id="again">再练一次</button><button class="btn" id="go">${L.id==='review'?'回首页':'下一关 →'}</button></div></div>`;
+  $('#bk').onclick=exit;$('#again').onclick=()=>runLoop(L,mode,exit,limit);
+  $('#go').onclick=()=>{if(L.id==='review')return home();const i=STEPS.findIndex(s=>s.k===mode),n=STEPS[i+1];
+   if(!n)return lesson(L);if(n.k==='story')story(L);else if(n.k==='game')balloon(L);else runLoop(L,n.k,exit)};
+ }
+ next();
+}
+
+function options(el,w,L,labelOf,correctKey,onPick){
+ const pool=(L.pool||L.words).filter(x=>x.w!==w.w&&labelOf(x)!==labelOf(w));
+ const seen=new Set([labelOf(w)]);const ds=[];
+ for(const x of shuffle(pool)){if(!seen.has(labelOf(x))){seen.add(labelOf(x));ds.push(x)}if(ds.length===3)break}
+ const opts=shuffle([w,...ds]);
+ el.insertAdjacentHTML('beforeend',`<div class="opts">${opts.map((x,i)=>`<button class="opt" data-i="${i}"${autotest&&x===w?' data-ok="1"':''}>${esc(labelOf(x))}</button>`).join('')}</div><div class="fb" id="fb"></div>`);
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const x=opts[b.dataset.i],ok=x===w;
+  el.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(opts[o.dataset.i]===w)o.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  tone(ok);onPick(ok,x);
+ });
+}
+function feedback(ok,w,next,extra=''){
+ const fb=$('#fb');
+ if(ok){fb.className='fb ok';fb.innerHTML='✔ 答对了！';say(w.w);setTimeout(next,autotest?10:900)}
+ else{fb.className='fb no';fb.innerHTML=`✘ 正确答案：<b>${esc(w.w)}</b> = ${esc(w.zh)} ${extra}<br><button class="btn" id="nx" style="margin-top:10px">记住了，继续</button>`;say(w.w);$('#nx').onclick=next;$('#nx').focus()}
+}
+const QUESTION={
+ learn(w,L,el,done,next){
+  el.innerHTML=`<div class="flip" id="fl"><div class="in"><div class="face f"><div class="pos">${esc(w.pos)}</div><div class="prompt"><div class="big">${esc(w.w)}</div></div><div class="hint">先想一想它是什么意思，再点卡片翻过来</div></div>
+  <div class="face b"><div class="big" style="font-size:30px;font-weight:900">${esc(w.w)} <span class="pos">${esc(w.pos)}</span></div><div class="zh" style="font-size:34px;font-weight:900;margin:6px 0">${esc(w.zh)}</div><div class="sent" style="font-size:18px;margin:6px 0">${hl(w.s)}</div></div></div></div>
+  <div class="row" id="rw"><button class="say" id="sp">🔊</button><button class="btn gray" id="fp">翻卡片</button></div>`;
+  say(w.w);
+  const flip=()=>{$('#fl').classList.add('on');say(w.s.replace(/[\[\]]/g,''),.8);
+   $('#rw').innerHTML=`<button class="say" id="sp">🔊</button><button class="btn pink" id="no">✗ 没想起来</button><button class="btn green" id="yes" data-ok="1">✓ 我想对了</button>`;
+   $('#sp').onclick=()=>say(w.w);$('#no').onclick=()=>{done(false);next()};$('#yes').onclick=()=>{done(true);next()}};
+  $('#fl').onclick=flip;$('#fp').onclick=flip;$('#sp').onclick=()=>say(w.w);
+ },
+ e2z(w,L,el,done,next){
+  el.innerHTML=`<div class="prompt"><div class="pos">${esc(w.pos)}</div><div class="big">${esc(w.w)} <button class="say" id="sp">🔊</button></div></div>`;
+  say(w.w);$('#sp').onclick=()=>say(w.w);
+  options(el,w,L,x=>x.zh,'zh',ok=>{done(ok);feedback(ok,w,next)});
+ },
+ z2e(w,L,el,done,next){
+  el.innerHTML=`<div class="prompt"><div class="pos">${esc(w.pos)}</div><div class="zh">${esc(w.zh)}</div></div>`;
+  options(el,w,L,x=>x.w,'w',ok=>{done(ok);feedback(ok,w,next)});
+ },
+ ear(w,L,el,done,next){
+  el.innerHTML=`<div class="prompt"><button class="say" id="sp" style="width:90px;height:90px;font-size:44px">🔊</button><div style="color:var(--mute);margin-top:8px">听一听，是哪个单词？（可以多听几遍）</div></div>`;
+  setTimeout(()=>say(w.w),250);$('#sp').onclick=()=>say(w.w,.7);
+  options(el,w,L,x=>x.w,'w',ok=>{done(ok);feedback(ok,w,next)});
+ },
+ sent(w,L,el,done,next){
+  const form=(w.s.match(/\[([^\]]+)\]/)||[])[1]||w.w;
+  el.innerHTML=`<div class="sent">${esc(w.s).replace(/\[[^\]]+\]/,'<span class="blank">　?　</span>')}</div><div style="text-align:center;color:var(--mute);margin:-8px 0 14px;font-size:14px">提示：${esc(w.zh)}</div>`;
+  options(el,w,L,x=>x.w,'w',ok=>{done(ok);
+   el.querySelector('.blank').textContent=form;say(w.s.replace(/[\[\]]/g,''),.85);
+   if(ok){$('#fb').className='fb ok';$('#fb').innerHTML='✔ 答对了！';setTimeout(next,autotest?10:1800)}
+   else feedback(false,w,next,form!==w.w?`（句子里是 ${esc(form)}）`:'')});
+ },
+ spell(w,L,el,done,next){
+  let hints=0,failed=false;
+  el.innerHTML=`<div class="prompt"><div class="pos">${esc(w.pos)}</div><div class="zh">${esc(w.zh)}</div><button class="say" id="sp" style="margin-top:8px">🔊</button> <span style="color:var(--mute);font-size:14px">${w.w.length} 个字母${w.w.includes('-')?'（含连字符 -）':''}</span></div>
+  <div class="row"><input class="spell" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${TOUCH?'点下面的字母':'在这里打字…'}"></div>
+  <div class="row" style="margin-top:14px"><button class="btn gray" id="hint">💡 提示一个字母</button><button class="btn" id="ck">检查 ↵</button></div><div class="fb" id="fb"></div>`;
+  const inp=$('#in');
+  if(TOUCH){inp.readOnly=true;inp.inputMode='none';
+   const letters=[...new Set(w.w.toLowerCase().split(''))];
+   const extra=shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!letters.includes(c))).slice(0,Math.max(3,10-letters.length));
+   const tl=document.createElement('div');tl.className='tiles';
+   tl.innerHTML=shuffle([...letters,...extra]).map(c=>`<button class="tile" data-c="${esc(c)}">${esc(c)}</button>`).join('')+'<button class="tile del" data-c="del">⌫</button>';
+   inp.parentNode.after(tl);
+   tl.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const c=t.dataset.c;inp.value=c==='del'?inp.value.slice(0,-1):inp.value+c;inp.classList.remove('no')});
+  }else setTimeout(()=>inp.focus(),50);say(w.w);$('#sp').onclick=()=>{say(w.w,.7);inp.focus()};
+  if(autotest)inp.dataset.ans=w.w;
+  $('#hint').onclick=()=>{const v=inp.value.trim().toLowerCase();let k=0;while(k<v.length&&v[k]===w.w[k])k++;inp.value=w.w.slice(0,k+1);hints++;inp.focus()};
+  const check=()=>{
+   const v=inp.value.trim().toLowerCase();if(!v)return;
+   if(v===w.w.toLowerCase()){
+    if(failed){$('#fb').className='fb ok';$('#fb').textContent='✔ 抄对了！这个词等会儿还会再考你一次。';tone(true);setTimeout(next,autotest?10:1200);return}
+    tone(true);done(true);$('#fb').className='fb ok';$('#fb').textContent=hints?`✔ 拼对了！（用了 ${hints} 次提示）`:'✔ 拼对了！';say(w.w);setTimeout(next,autotest?10:900);
+   }else if(!failed){
+    failed=true;done(false);tone(false);inp.classList.add('no');
+    $('#fb').className='fb no';$('#fb').innerHTML=`✘ 正确拼法：<div class="answer">${esc(w.w)}</div>请照着在上面再打一遍`;
+    say(w.w,.7);inp.value='';inp.focus();
+   }else{tone(false);inp.value='';$('#fb').innerHTML=`再看一眼：<div class="answer">${esc(w.w)}</div>请照着打一遍`}
+  };
+  $('#ck').onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+ }
+};
+
+/* ---------- story ---------- */
+function story(L){
+ cleanup();
+ const words=new Set(L.words.map(w=>w.w.toLowerCase()));
+ let html='',last=0;const re=/\[([^\]]+)\]|([A-Za-z][A-Za-z'-]*)/g;let m;
+ while((m=re.exec(L.story.en))){html+=esc(L.story.en.slice(last,m.index));const a=m[1],b=m[2];
+  html+=a?`<em data-w="${esc(a)}">${esc(a)}</em>`:`<span class="w" data-w="${esc(b)}">${esc(b)}</span>`;last=re.lastIndex}
+ html+=esc(L.story.en.slice(last));
+ app.innerHTML=header('📚 读小故事',`${L.unit} ${esc(L.title)}`,true)+
+ `<div class="panel"><div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn" id="all">🔊 听整篇故事</button><button class="btn gray" id="tz">显示中文</button></div>
+ <div class="story">${html}</div><div class="storyzh" id="zh" hidden>${esc(L.story.zh)}</div>
+ <p style="color:var(--mute);font-size:14px">粉色的是这一课的单词。点任何一个单词都会读出来。</p>
+ <div class="chips" id="cz"></div>
+ <div class="row" style="margin-top:12px"><button class="btn green" id="ok">我读完了 ✓</button></div></div>`;
+ $('#bk').onclick=()=>lesson(L);
+ $('#all').onclick=()=>say(L.story.en.replace(/[\[\]]/g,''),.8);
+ $('#tz').onclick=()=>{const z=$('#zh');z.hidden=!z.hidden;$('#tz').textContent=z.hidden?'显示中文':'隐藏中文'};
+ app.querySelectorAll('.story [data-w]').forEach(e=>e.onclick=()=>{say(e.dataset.w);
+  const base=L.words.find(w=>e.dataset.w.toLowerCase().startsWith(w.w.toLowerCase()));
+  if(e.tagName==='EM'&&base)$('#cz').innerHTML=`<span class="chip ok">${esc(base.w)} ${esc(base.pos)} ${esc(base.zh)}</span>`});
+ $('#ok').onclick=()=>{const first=!S.done[L.id]?.story;(S.done[L.id]=S.done[L.id]||{}).story=true;if(first)S.stars+=5;save();balloonIntro(L)};
+}
+function balloonIntro(L){balloon(L)}
+
+/* ---------- balloon game ---------- */
+let raf=0,timers=[];
+function cleanup(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}}
+function balloon(L){
+ cleanup();
+ const queue=shuffle(L.words),total=queue.length,wrongEver=new Set(),passed=new Set();
+ let score=0,combo=0,speed=1;
+ const COLORS=['#ff5fa2','#8b5cf6','#14b8a6','#f59e0b','#3b82f6','#ef4444','#22c55e','#ec4899'];
+ app.innerHTML=header('🎈 气球大作战',`${L.unit} ${esc(L.title)} · 看中文，戳破写着正确单词的气球！`,true)+
+ `<div class="hud"><span class="pill">过关 <b id="ps">0</b>/${total}</span><span class="pill">得分 <b id="sc">0</b></span><span class="pill">连击 <b id="cb">0</b> 🔥</span></div>
+ <div class="sky" id="sky"><div class="cloud" style="width:120px;height:40px;left:8%;top:70px"></div><div class="cloud" style="width:160px;height:50px;left:65%;top:120px"></div><div class="cloud" style="width:90px;height:30px;left:40%;top:300px"></div><div class="q"><b id="qq"></b></div></div>
+ <p style="color:var(--mute);font-size:14px;text-align:center">气球飞走或戳错了，这个词会再出现，直到全部答对。连续答对，气球会飞得更快！</p>`;
+ $('#bk').onclick=()=>{cleanup();lesson(L)};
+ const sky=$('#sky');
+ function round(){
+  sky.querySelectorAll('.bal,.toast').forEach(b=>b.remove());
+  if(!queue.length)return finish();
+  const w=queue.shift();
+  $('#qq').innerHTML=`<span style="color:var(--purple);font-size:16px">${esc(w.pos)}</span> ${esc(w.zh)}`;
+  const others=shuffle(L.words.filter(x=>x!==w&&x.zh!==w.zh)).slice(0,3);
+  const set=shuffle([w,...others]);const H=sky.clientHeight,W=sky.clientWidth;
+  const cols=shuffle([.14,.38,.62,.86]);
+  const dur=Math.max(4.2,8.5-speed*.45)*1000;
+  const bs=set.map((x,i)=>{const d=document.createElement('div');d.className='bal';
+   if(autotest&&x===w)d.dataset.ok='1';
+   d.innerHTML=`<div class="body" style="background:${COLORS[(Math.random()*COLORS.length)|0]}">${esc(x.w)}</div><div class="str"></div>`;
+   d.style.left=(cols[i]*W)+'px';d.style.top=H+'px';sky.appendChild(d);
+   return{d,x,delay:i*250+Math.random()*400,t0:0}});
+  let over=false;const start=performance.now();
+  const end=(ok,picked)=>{if(over)return;over=true;
+   mark(w.w,ok);
+   const t=document.createElement('div');t.className='toast';
+   if(ok){passed.add(w.w);combo++;speed++;const g=10+combo*2;score+=g;if(!wrongEver.has(w.w))S.stars++;
+    picked.d.classList.add('pop');tone(true);say(w.w);t.style.color='#16a34a';t.textContent=`+${g} ${combo>=3?'连击 x'+combo+'!':'太棒了！'}`}
+   else{wrongEver.add(w.w);combo=0;speed=Math.max(1,speed-2);queue.splice(Math.min(queue.length,2),0,w);tone(false);say(w.w);
+    if(picked)picked.d.classList.add('bad');
+    const c=bs.find(b=>b.x===w);c.d.classList.add('show');
+    t.style.color='#dc2626';t.innerHTML=`${picked?'戳错啦':'飞走啦'}！正确答案是 <u>${esc(w.w)}</u>`}
+   sky.appendChild(t);save();
+   $('#ps').textContent=passed.size;$('#sc').textContent=score;$('#cb').textContent=combo;
+   timers.push(setTimeout(round,autotest?20:(ok?700:1800)));
+  };
+  bs.forEach(b=>{const hit=e=>{e.preventDefault();if(over||b.d.classList.contains('bad'))return;end(b.x===w,b)};b.d.addEventListener('pointerdown',hit);b.d.onclick=hit});
+  function frame(now){
+   if(over)return;
+   let gone=false;
+   for(const b of bs){const t=now-start-b.delay;if(t<0)continue;const p=t/dur;
+    b.d.style.top=(H-p*(H+170))+'px';b.d.style.transform=`translateX(${Math.sin(t/500+b.delay)*10}px)`;
+    if(b.x===w&&p>=1)gone=true}
+   if(gone)return end(false,null);
+   raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ function finish(){
+  const first=total-wrongEver.size;(S.done[L.id]=S.done[L.id]||{}).game=true;S.stars+=5;save();
+  app.innerHTML=header('🎈 气球大作战',`${L.unit} ${esc(L.title)}`,true)+
+  `<div class="panel sum"><div class="stars">🎈🏆🎈</div><h2>全部气球都戳破啦！</h2><p>得分 <b>${score}</b>　·　一次就对 <b>${first}</b>/${total}</p>
+  ${wrongEver.size?`<div class="chips" style="justify-content:center">${[...wrongEver].map(x=>`<span class="chip bad">${esc(x)}</span>`).join('')}</div>`:'<p>🌟 全对！</p>'}
+  <div class="row" style="margin-top:16px"><button class="btn gray" id="again">再玩一次</button><button class="btn" id="go">回到这一课</button></div></div>`;
+  $('#bk').onclick=()=>lesson(L);$('#again').onclick=()=>balloon(L);$('#go').onclick=()=>lesson(L);
+ }
+ round();
+}
+
+SHOP.init({key:'kira.shop',getStars:()=>S.stars,setStars:n=>{S.stars=n;save()},mascot:'.mascot',pet:'小猫',refresh:()=>{if(!document.querySelector('#bk'))home()}});
+document.addEventListener('click',e=>{if(e.target.closest('#shopb'))SHOP.open()});
+home();
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
